@@ -1,1278 +1,903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brandon Tran — Technology, business systems, consulting, and strategy portfolio.">
   <title>Brandon Tran | Portfolio</title>
-
-  <style>
-    :root{
-      /* Base */
-      --bg0:#070A12;
-      --bg1:#0B1020;
-
-      /* Glass */
-      --panel: rgba(255,255,255,.055);
-      --panel2: rgba(255,255,255,.04);
-      --line: rgba(255,255,255,.11);
-      --line2: rgba(255,255,255,.08);
-
-      /* Text */
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.72);
-      --muted2: rgba(255,255,255,.56);
-
-      /* Accent */
-      --a:#6e78ff;  /* violet */
-      --b:#00ffc8;  /* mint */
-      --c:#ffb86b;  /* warm */
-      --glowA: rgba(110,120,255,.20);
-      --glowB: rgba(0,255,200,.12);
-      --glowC: rgba(255,184,107,.12);
-
-      --radius: 18px;
-      --radius2: 22px;
-
-      --shadow: 0 26px 120px rgba(0,0,0,.55);
-      --shadow2: 0 18px 70px rgba(0,0,0,.40);
-    }
-
-    *{ box-sizing: border-box; }
-    html{ scroll-behavior: smooth; }
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      color: var(--text);
-      background:
-        radial-gradient(1200px 700px at 18% 10%, rgba(110,120,255,.28), transparent 58%),
-        radial-gradient(900px 520px at 86% 18%, rgba(0,255,200,.14), transparent 55%),
-        radial-gradient(920px 540px at 25% 96%, rgba(255,184,107,.10), transparent 55%),
-        radial-gradient(1100px 620px at 94% 90%, rgba(110,120,255,.14), transparent 60%),
-        linear-gradient(180deg, var(--bg0), var(--bg1));
-      overflow-x:hidden;
-    }
-
-    /* soft grain + top glow */
-    body::before{
-      content:"";
-      position:fixed; inset:0;
-      pointer-events:none;
-      opacity:.10;
-      background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px);
-      background-size: 22px 22px;
-      mix-blend-mode: soft-light;
-    }
-    body::after{
-      content:"";
-      position:fixed; inset:-20%;
-      pointer-events:none;
-      background: radial-gradient(circle at 30% 12%, rgba(110,120,255,.18), transparent 55%);
-      filter: blur(24px);
-      opacity:.45;
-    }
-
-    a{ color: inherit; text-decoration:none; }
-    .container{ width:min(1120px, 92%); margin:0 auto; }
-
-    /* NAV */
-    .nav{
-      position:sticky;
-      top:0;
-      z-index:999;
-      background: rgba(8,10,18,.70);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .nav-inner{
-      display:flex;
-      align-items:center;
-      justify-content: space-between;
-      padding: 14px 0;
-      gap: 16px;
-    }
-    .logo{
-      display:flex;
-      align-items:center;
-      gap: 10px;
-      font-weight: 1000;
-      letter-spacing: .2px;
-    }
-    .logo-dot{
-      width: 12px; height: 12px; border-radius: 99px;
-      background: linear-gradient(135deg, var(--a), var(--b));
-      box-shadow: 0 0 0 6px rgba(255,255,255,.04), 0 18px 52px rgba(110,120,255,.22);
-    }
-
-    .links{
-      display:flex;
-      gap: 14px;
-      align-items:center;
-    }
-    .links a{
-      color: rgba(255,255,255,.82);
-      font-weight: 900;
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .links a:hover{
-      background: rgba(255,255,255,.06);
-      transform: translateY(-1px);
-    }
-
-    .nav-cta{ display:flex; gap: 10px; align-items:center; }
-    .primary{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(110,120,255,.95);
-      color:#fff;
-      font-weight: 1000;
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 18px 70px rgba(110,120,255,.18);
-      transition: transform .18s ease, filter .18s ease;
-    }
-    .primary:hover{ transform: translateY(-2px); filter: brightness(1.06); }
-    .ghost{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.90);
-      font-weight: 1000;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .ghost:hover{ transform: translateY(-2px); background: rgba(255,255,255,.09); }
-
-    .burger{
-      display:none;
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.06);
-      cursor:pointer;
-    }
-    .burger span{
-      display:block;
-      height: 2px;
-      width: 18px;
-      background: rgba(255,255,255,.82);
-      margin: 5px auto;
-    }
-
-    .mobile{
-      display:none;
-      padding: 10px 4%;
-      border-top: 1px solid rgba(255,255,255,.08);
-      background: rgba(8,10,18,.86);
-      backdrop-filter: blur(18px);
-    }
-    .mobile a{
-      display:block;
-      padding: 12px 10px;
-      border-radius: 12px;
-      font-weight: 950;
-      color: rgba(255,255,255,.86);
-    }
-    .mobile a:hover{ background: rgba(255,255,255,.06); }
-    .mobile.open{ display:block; }
-
-    /* HERO */
-    .hero{
-      display:grid;
-      grid-template-columns: 1.18fr .82fr;
-      gap: 18px;
-      padding: 34px 0 10px;
-      align-items: start;
-      position: relative;
-    }
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:-40px -10px auto -10px;
-      height: 220px;
-      background:
-        radial-gradient(340px 140px at 10% 40%, rgba(110,120,255,.20), transparent 68%),
-        radial-gradient(340px 140px at 55% 0%, rgba(0,255,200,.12), transparent 68%),
-        radial-gradient(340px 140px at 95% 60%, rgba(255,184,107,.10), transparent 68%);
-      filter: blur(10px);
-      opacity: .65;
-      pointer-events:none;
-    }
-
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.84);
-      font-weight: 1000;
-      font-size: 13px;
-    }
-    .pill .spark{
-      width: 9px; height: 9px; border-radius: 99px;
-      background: linear-gradient(135deg, var(--a), var(--b));
-      box-shadow: 0 0 0 6px rgba(255,255,255,.04);
-    }
-
-    h1{
-      margin: 14px 0 10px;
-      font-size: clamp(34px, 4.2vw, 56px);
-      line-height: 1.02;
-      letter-spacing: -0.8px;
-    }
-    .grad{
-      background: linear-gradient(90deg, var(--a), var(--b));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .sub{
-      margin:0;
-      color: var(--muted);
-      line-height: 1.65;
-      font-weight: 650;
-      max-width: 54ch;
-    }
-
-    .hero-actions{
-      margin-top: 18px;
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items:center;
-    }
-    .btn-icon{
-      width: 16px;
-      height: 16px;
-      display:inline-block;
-      opacity:.9;
-    }
-
-    .mini-row{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .mini-card{
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      position: relative;
-      overflow:hidden;
-    }
-    .mini-card::after{
-      content:"";
-      position:absolute;
-      right:-80px;
-      top:-80px;
-      width: 190px;
-      height: 190px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(110,120,255,.22), transparent 60%),
-        radial-gradient(circle at 70% 70%, rgba(0,255,200,.14), transparent 60%);
-      opacity:.9;
-      pointer-events:none;
-    }
-
-    .mini-top{
-      color: var(--muted2);
-      font-weight: 1000;
-      font-size: 12px;
-      letter-spacing: .2px;
-    }
-    .mini-big{
-      margin-top: 6px;
-      font-weight: 1100;
-      letter-spacing: -0.2px;
-    }
-    .mini-sub{
-      margin-top: 6px;
-      color: var(--muted);
-      font-weight: 750;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    /* hero right card */
-    .hero-card{
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.035));
-      border: 1px solid var(--line);
-      border-radius: var(--radius2);
-      padding: 18px;
-      position: relative;
-      overflow:hidden;
-      box-shadow: var(--shadow2);
-    }
-    .hero-card::before{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius: var(--radius2);
-      background: linear-gradient(135deg, rgba(110,120,255,.35), rgba(0,255,200,.20), rgba(255,255,255,0));
-      opacity:.55;
-      pointer-events:none;
-      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-      -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-      padding: 1px;
-    }
-
-    .avatar{
-      width: 260px;
-      height: 260px;
-      border-radius: 999px;
-      overflow:hidden;
-      border: 2px solid rgba(255,255,255,.10);
-      box-shadow: 0 24px 80px rgba(0,0,0,.45);
-      margin: 0 auto 14px;
-      position: relative;
-      z-index: 1;
-      background: rgba(255,255,255,.02);
-    }
-    .avatar img{
-      width:100%; height:100%;
-      object-fit: cover;
-      object-position: center;
-      display:block;
-    }
-
-    .hero-card-text{ text-align:center; position:relative; z-index:1; }
-    .hero-name{ font-weight: 1100; font-size: 18px; letter-spacing: -0.2px; }
-    .hero-role{ margin-top: 6px; color: var(--muted); font-weight: 800; font-size: 13px; }
-
-    .pillrow{
-      display:flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 12px;
-    }
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.86);
-      font-weight: 950;
-      font-size: 12px;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-    }
-    .tag:hover{
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.10);
-      border-color: rgba(255,255,255,.18);
-    }
-
-    .hero-links{
-      display:flex;
-      justify-content:center;
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .link{
-      color: rgba(255,255,255,.86);
-      font-weight: 950;
-      border-bottom: 1px solid rgba(255,255,255,.22);
-      padding-bottom: 2px;
-      transition: opacity .18s ease;
-    }
-    .link:hover{ opacity:.88; }
-
-    /* SECTION */
-    .section{ padding: 46px 0 12px; }
-    .section-top{
-      display:flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .section-top h2{
-      margin: 0;
-      font-size: 24px;
-      letter-spacing: -0.3px;
-    }
-    .section-note{
-      margin:0;
-      color: rgba(255,255,255,.70);
-      font-weight: 850;
-      font-size: 13px;
-    }
-
-    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
-
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.035));
-      border: 1px solid var(--line);
-      border-radius: var(--radius2);
-      padding: 18px;
-      position: relative;
-      overflow:hidden;
-      box-shadow: 0 18px 70px rgba(0,0,0,.22);
-    }
-    .card::after{
-      content:"";
-      position:absolute;
-      left:-140px;
-      bottom:-160px;
-      width: 360px;
-      height: 360px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at 35% 35%, var(--glowA), transparent 60%),
-        radial-gradient(circle at 70% 70%, var(--glowB), transparent 60%);
-      opacity:.65;
-      pointer-events:none;
-    }
-    .card-h{ margin:0; font-size: 15px; font-weight: 1100; letter-spacing: -0.15px; position:relative; z-index:1; }
-
-    .card-p{
-      margin: 10px 0 0;
-      color: var(--muted);
-      line-height: 1.65;
-      font-weight: 650;
-      position:relative; z-index:1;
-    }
-
-    .list{
-      margin: 10px 0 0 18px;
-      color: rgba(255,255,255,.80);
-      line-height: 1.65;
-      font-weight: 650;
-      position:relative; z-index:1;
-    }
-
-    /* WORK BANNER */
-    .work-banner{
-      position: relative;
-      overflow:hidden;
-      border-radius: var(--radius2);
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.04);
-      height: 260px;
-      margin: 10px 0 14px;
-      box-shadow: var(--shadow2);
-      transform: translateZ(0);
-    }
-    .work-banner img{
-      width:100%; height:100%;
-      object-fit: cover;
-      display:block;
-      filter: saturate(1.06) contrast(1.04);
-      transform: scale(1.03);
-    }
-    .work-banner-overlay{
-      position:absolute; inset:0;
-      background:
-        linear-gradient(90deg, rgba(8,10,18,.92), rgba(8,10,18,.24)),
-        radial-gradient(500px 260px at 20% 40%, rgba(110,120,255,.18), transparent 70%);
-    }
-    .work-banner-text{
-      position:absolute;
-      left: 18px; right: 18px; bottom: 18px;
-    }
-    .work-eyebrow{ font-weight: 1050; color: rgba(255,255,255,.84); font-size: 13px; }
-    .work-title{ margin-top: 6px; font-weight: 1200; font-size: 22px; letter-spacing: -0.3px; }
-    .work-sub{ margin-top: 6px; color: rgba(255,255,255,.78); font-weight: 780; }
-
-    /* Buttons row */
-    .case-buttons{
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 12px 0 10px;
-      position:relative; z-index:1;
-      justify-content: flex-start;
-    }
-    .case-buttons.center{
-      justify-content: center;
-      margin: 14px 0 12px;
-    }
-
-    .mini-btn{
-      background: rgba(255,255,255,.085);
-      border: 1px solid rgba(255,255,255,.14);
-      color: rgba(255,255,255,.92);
-      padding: 10px 12px;
-      border-radius: 13px;
-      font-weight: 1000;
-      cursor:pointer;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-      display:inline-flex;
-      align-items:center;
-      gap: 9px;
-      position: relative;
-      overflow:hidden;
-    }
-    .mini-btn::before{
-      content:"";
-      width: 8px; height: 8px;
-      border-radius: 99px;
-      background: linear-gradient(135deg, var(--a), var(--b));
-      box-shadow: 0 0 0 6px rgba(255,255,255,.04);
-    }
-    .mini-btn::after{
-      content:"";
-      position:absolute;
-      inset:-60px -80px auto auto;
-      width: 180px; height: 180px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), transparent 60%);
-      opacity:.55;
-      transform: rotate(10deg);
-    }
-    .mini-btn:hover{
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.12);
-      border-color: rgba(255,255,255,.22);
-      box-shadow: 0 18px 65px rgba(0,0,0,.22);
-    }
-
-    /* Footer */
-    .footer{
-      margin: 44px 0 30px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      display:flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: rgba(255,255,255,.72);
-      font-weight: 850;
-      font-size: 13px;
-      flex-wrap: wrap;
-    }
-    .footnote{ color: rgba(255,255,255,.55); }
-
-    /* Hover lift */
-    .hoverlift{
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .hoverlift:hover{
-      transform: translateY(-3px);
-      box-shadow: 0 24px 110px rgba(0,0,0,.45);
-      border-color: rgba(255,255,255,.16);
-    }
-
-    /* Reveal */
-    .reveal{
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity .65s ease, transform .65s ease;
-      will-change: opacity, transform;
-    }
-    .reveal.show{
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* MODAL */
-    .modal{
-      position: fixed;
-      inset: 0;
-      display:none;
-      z-index: 9999;
-    }
-    .modal.open{ display:block; }
-
-    .modal-backdrop{
-      position:absolute;
-      inset:0;
-      background: rgba(0,0,0,.64);
-      backdrop-filter: blur(10px);
-      animation: fadeIn .18s ease both;
-    }
-
-    .modal-card{
-      position: relative;
-      max-width: 960px;
-      margin: 56px auto;
-      background: rgba(14,16,26,.92);
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 22px;
-      padding: 18px 18px 16px;
-      box-shadow: var(--shadow);
-      animation: popIn .20s ease both;
-      overflow:hidden;
-    }
-    .modal-card::before{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(110,120,255,.48), rgba(0,255,200,.22), rgba(255,184,107,.18), rgba(255,255,255,0));
-      opacity: .55;
-      pointer-events:none;
-      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-      -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-      padding: 1px;
-    }
-
-    .modal-top{
-      position: relative;
-      display:flex;
-      align-items:flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 1;
-    }
-
-    .modal-eyebrow{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      width: fit-content;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      color: rgba(255,255,255,.82);
-      font-weight: 1000;
-      font-size: 12px;
-      letter-spacing: .2px;
-    }
-    .modal-eyebrow .spark{
-      width: 10px; height: 10px; border-radius: 99px;
-      background: linear-gradient(135deg, var(--a), var(--b));
-      box-shadow: 0 0 0 6px rgba(255,255,255,.04);
-    }
-
-    #modalTitle{
-      margin: 10px 0 0;
-      font-size: 18px;
-      letter-spacing: -0.2px;
-      font-weight: 1200;
-    }
-
-    .modal-x{
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.14);
-      color: rgba(255,255,255,.9);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor:pointer;
-      font-weight: 1100;
-      transition: transform .18s ease, background .18s ease;
-      z-index:1;
-    }
-    .modal-x:hover{ transform: translateY(-1px); background: rgba(255,255,255,.11); }
-
-    .modal-body{
-      position: relative;
-      z-index: 1;
-      margin-top: 12px;
-      color: rgba(255,255,255,.86);
-      line-height: 1.68;
-      font-weight: 650;
-    }
-    .modal-body h3{
-      margin: 16px 0 8px;
-      font-size: 15px;
-      color: rgba(255,255,255,.92);
-      letter-spacing: -0.1px;
-    }
-    .modal-body ul{
-      margin: 8px 0 0 18px;
-      color: rgba(255,255,255,.82);
-    }
-
-    .stat-row{
-      display:grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .stat{
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 16px;
-      padding: 12px;
-      overflow:hidden;
-      position:relative;
-    }
-    .stat::after{
-      content:"";
-      position:absolute;
-      right:-40px; top:-40px;
-      width: 140px; height: 140px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, rgba(110,120,255,.18), transparent 60%);
-      opacity:.75;
-      pointer-events:none;
-    }
-    .stat-top{
-      color: rgba(255,255,255,.62);
-      font-weight: 1000;
-      font-size: 12px;
-      letter-spacing: .15px;
-      position:relative; z-index:1;
-    }
-    .stat-big{
-      margin-top: 6px;
-      font-weight: 1200;
-      letter-spacing: -0.2px;
-      position:relative; z-index:1;
-    }
-
-    .modal-body img{
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.14);
-      margin-top: 12px;
-      display:block;
-      box-shadow: 0 28px 110px rgba(0,0,0,.40);
-      cursor: zoom-in;
-    }
-
-    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
-    @keyframes popIn{ from{ transform: translateY(10px) scale(.985); opacity:0 } to{ transform: translateY(0) scale(1); opacity:1 } }
-
-    /* responsive */
-    @media (max-width: 980px){
-      .links, .nav-cta{ display:none; }
-      .burger{ display:block; }
-
-      .hero{ grid-template-columns: 1fr; }
-      .mini-row{ grid-template-columns: 1fr; }
-      .grid2{ grid-template-columns: 1fr; }
-      .grid3{ grid-template-columns: 1fr; }
-      .work-banner{ height: 230px; }
-      .stat-row{ grid-template-columns: 1fr; }
-      .modal-card{ margin: 48px 4%; }
-      .avatar{ width: 220px; height: 220px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="logo" href="#home"><span class="logo-dot"></span>Brandon Tran</a>
 
-      <nav class="links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#works">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#home">
+      <span class="logo-dot"></span>
+      Brandon Tran
+    </a>
 
-      <div class="nav-cta">
-        <a class="ghost" href="resume.pdf" target="_blank" rel="noopener">
-          <span class="btn-icon">📄</span> Resume
-        </a>
-        <a class="primary" href="#contact">
-          <span class="btn-icon">✦</span> Let’s talk
-        </a>
-      </div>
-
-      <button class="burger" id="burger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <div class="mobile" id="mobileMenu">
-      <a href="#home">Home</a>
+    <nav class="links">
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#works">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
-  </header>
+      <a href="#education">Education</a>
+    </nav>
 
-  <main id="home" class="container">
-    <section class="hero reveal">
-      <div class="hero-left">
-        <p class="pill"><span class="spark"></span>MIS & Marketing • University of Houston (Bauer)</p>
-
-        <h1>
-          I turn messy processes into
-          <span class="grad">clean, scalable systems</span>.
-        </h1>
-
-        <p class="sub">
-          I’m a systems + strategy type. I like projects where I can coordinate people, dig into the data,
-          and ship something that actually changes how work gets done.
-        </p>
-
-        <div class="hero-actions">
-          <a class="primary" href="#works"><span class="btn-icon">↗</span> View my work</a>
-          <a class="ghost" href="mailto:BrandoonTran6006@gmail.com"><span class="btn-icon">✉</span> Email me</a>
-        </div>
-
-        <div class="mini-row">
-          <div class="mini-card hoverlift">
-            <div class="mini-top">Internships</div>
-            <div class="mini-big">E+H • CUBIO • RSM</div>
-            <div class="mini-sub">Systems • Strategy • Tech Risk</div>
-          </div>
-
-          <div class="mini-card hoverlift">
-            <div class="mini-top">How I work</div>
-            <div class="mini-big">High ownership</div>
-            <div class="mini-sub">Clear communication + measurable impact</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-right">
-        <div class="hero-card hoverlift">
-          <div class="avatar">
-            <img src="headshot.jpg" alt="Brandon Tran headshot" />
-          </div>
-
-          <div class="hero-card-text">
-            <div class="hero-name">Brandon Tran</div>
-            <div class="hero-role">Technology Risk • ERP Systems • Operational Strategy</div>
-
-            <div class="pillrow">
-              <span class="tag">Mini roadtrips (2×/month)</span>
-              <span class="tag">Pickleball</span>
-              <span class="tag">Working out</span>
-              <span class="tag">Big foodie</span>
-            </div>
-
-            <div class="hero-links">
-              <a class="link" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="link" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-              <a class="link" href="mailto:BrandoonTran6006@gmail.com">Email</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section reveal">
-      <div class="section-top">
-        <h2>About</h2>
-        <p class="section-note">A quick overview.</p>
-      </div>
-
-      <div class="grid2">
-        <div class="card hoverlift">
-          <h3 class="card-h">What I do</h3>
-          <p class="card-p">
-            I’m at my best when I’m bridging teams — aligning stakeholders, turning vague problems into clear action,
-            and building something that’s simple enough to maintain after I’m gone.
-          </p>
-          <ul class="list">
-            <li>Systems + operations improvements (especially ERP workflows)</li>
-            <li>Project coordination and stakeholder communication</li>
-            <li>Dashboards and reporting that leadership actually uses</li>
-          </ul>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Outside of work</h3>
-          <p class="card-p">
-            I’m big on mini roadtrips (about twice a month), pickleball, the gym, and trying new food spots.
-            I like staying busy, but I also like building routines that keep me consistent.
-          </p>
-          <div class="pillrow">
-            <span class="tag">Houston-based</span>
-            <span class="tag">High ownership</span>
-            <span class="tag">Fast learner</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section reveal">
-      <div class="section-top">
-        <h2>Skills</h2>
-        <p class="section-note">Tools and strengths.</p>
-      </div>
-
-      <div class="grid3">
-        <div class="card hoverlift">
-          <h3 class="card-h">Systems / Tools</h3>
-          <div class="pillrow">
-            <span class="tag">SAP / ERP workflows</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Excel (VBA)</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Consulting Skills</h3>
-          <div class="pillrow">
-            <span class="tag">Stakeholder mgmt</span>
-            <span class="tag">Process mapping</span>
-            <span class="tag">Data storytelling</span>
-            <span class="tag">Executive summaries</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Risk / Controls</h3>
-          <div class="pillrow">
-            <span class="tag">ITGC awareness</span>
-            <span class="tag">Evidence mindset</span>
-            <span class="tag">Control documentation</span>
-            <span class="tag">SOX readiness</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="works" class="section reveal">
-      <div class="section-top">
-        <h2>Projects</h2>
-        <p class="section-note">Projects open in popups.</p>
-      </div>
-
-      <div class="work-banner hoverlift">
-        <img src="eh-team.jpg" alt="Brandon at Endress+Hauser internship" />
-        <div class="work-banner-overlay"></div>
-        <div class="work-banner-text">
-          <div class="work-eyebrow">Endress+Hauser • Gas Measurement Division</div>
-          <div class="work-title">Systems + operations, in the real world</div>
-          <div class="work-sub">Cross-functional coordination • analytics • workflow improvements</div>
-        </div>
-      </div>
-
-      <div class="grid2">
-        <div class="card hoverlift">
-          <h3 class="card-h">Endress+Hauser • Business Systems Analyst Intern</h3>
-          <p class="card-p">
-            Focused on fulfillment and process improvements. I coordinated with internal stakeholders and software vendors,
-            and built reporting that helped teams prioritize work and reduce urgent requests.
-          </p>
-
-          <div class="case-buttons">
-            <button class="mini-btn" type="button" data-modal="barcode">Open project</button>
-            <button class="mini-btn" type="button" data-modal="expedited">Open project</button>
-          </div>
-
-          <div class="pillrow">
-            <span class="tag">SAP workflow</span>
-            <span class="tag">Vendor coordination</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Excel VBA</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">RSM US LLP • Incoming Technology Risk Consulting Intern</h3>
-          <p class="card-p">
-            I’m moving deeper into Tech Risk because I like the intersection of systems, controls, and how businesses actually run.
-            I care about communicating risk clearly and backing it with solid evidence.
-          </p>
-          <ul class="list">
-            <li>ITGC mindset, walkthroughs, evidence, and documentation</li>
-            <li>Interest areas: SOX, ERP controls, governance, scalable processes</li>
-          </ul>
-
-          <div class="pillrow">
-            <span class="tag">Controls testing</span>
-            <span class="tag">SOX / ITGC</span>
-            <span class="tag">Documentation</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">CUBIO Innovation Hub • Business Strategy Consulting Intern</h3>
-          <p class="card-p">
-            Strategy consulting-style engagement: research, synthesis, and recommendations that are executable.
-          </p>
-          <ul class="list">
-            <li>Worked in an 8-person team to build executive-facing deliverables</li>
-            <li>Converted messy inputs into clear action steps and strategy</li>
-          </ul>
-
-          <div class="pillrow">
-            <span class="tag">Research</span>
-            <span class="tag">Synthesis</span>
-            <span class="tag">Exec decks</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Meta • Business Planning Consultant (AI Case Project)</h3>
-          <p class="card-p">
-            Built a practical AI moderation workflow with human-in-the-loop checkpoints — focused on scale and operational clarity.
-          </p>
-
-          <!-- centered + no weird bottom gap -->
-          <div class="case-buttons center">
-            <button class="mini-btn" type="button" data-modal="meta">Open project</button>
-          </div>
-
-          <div class="pillrow">
-            <span class="tag">Ops model</span>
-            <span class="tag">Human-in-loop</span>
-            <span class="tag">Scale</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Tran Web Advisory • Client Portfolio Websites</h3>
-          <p class="card-p">
-            I build clean portfolio sites for students and early-career professionals — fast, modern, and easy to maintain on GitHub Pages.
-            So far: 4 clients, $450+ revenue.
-          </p>
-
-          <!-- ✅ THIS IS CENTERED NOW -->
-          <div class="case-buttons center">
-            <button class="mini-btn" type="button" data-modal="tranweb">Open project</button>
-          </div>
-
-          <div class="pillrow">
-            <span class="tag">HTML/CSS/JS</span>
-            <span class="tag">GitHub Pages</span>
-            <span class="tag">UI polish</span>
-            <span class="tag">Client delivery</span>
-          </div>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Other Experience</h3>
-          <ul class="list">
-            <li><strong>Sushi Masa</strong> • Server Team Leader</li>
-            <li><strong>Kirkwood Washateria</strong> • General Manager</li>
-          </ul>
-          <p class="card-p" style="color: rgba(255,255,255,.64);">
-            Those roles taught me pace, ownership, and leadership when things get chaotic.
-          </p>
-
-          <div class="pillrow">
-            <span class="tag">Leadership</span>
-            <span class="tag">Operations</span>
-            <span class="tag">Customer experience</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section reveal">
-      <div class="section-top">
-        <h2>Contact</h2>
-        <p class="section-note">Hiring for tech consulting / risk / systems roles? Let’s connect.</p>
-      </div>
-
-      <div class="grid2">
-        <div class="card hoverlift">
-          <h3 class="card-h">Email</h3>
-          <p class="card-p">
-            <a class="link" href="mailto:BrandoonTran6006@gmail.com">BrandoonTran6006@gmail.com</a>
-          </p>
-          <p class="card-p" style="color: rgba(255,255,255,.64);">I usually reply same day.</p>
-        </div>
-
-        <div class="card hoverlift">
-          <h3 class="card-h">Quick links</h3>
-          <div class="pillrow">
-            <a class="tag" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-            <a class="tag" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="tag" href="#home">Back to top</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div>© <span id="year"></span> Brandon Tran</div>
-      <div class="footnote">Built with HTML/CSS/JS • Hosted on GitHub Pages</div>
-    </footer>
-  </main>
-
-  <!-- MODAL -->
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close="true"></div>
-
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-top">
-        <div>
-          <div class="modal-eyebrow"><span class="spark"></span> Project details</div>
-          <h2 id="modalTitle"></h2>
-        </div>
-        <button class="modal-x" aria-label="Close" data-close="true">✕</button>
-      </div>
-
-      <div id="modalBody" class="modal-body"></div>
+    <div class="nav-actions">
+      <button id="theme" class="icon-btn" aria-label="Toggle theme">☀</button>
+      <a class="primary" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </div>
 
-  <script>
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <nav id="mobileMenu" class="mobile">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    // Mobile menu toggle
-    const burger = document.getElementById("burger");
-    const mobileMenu = document.getElementById("mobileMenu");
+  <div id="progress"></div>
+</header>
 
-    burger?.addEventListener("click", () => mobileMenu.classList.toggle("open"));
-    mobileMenu?.addEventListener("click", (e) => {
-      if (e.target.tagName === "A") mobileMenu.classList.remove("open");
-    });
+<main id="home" class="container">
 
-    // Reveal on scroll
-    const reveals = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => io.observe(el));
+  <!-- HERO -->
 
-    // Modal content
-    const modal = document.getElementById("modal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalBody = document.getElementById("modalBody");
+  <section class="hero reveal">
 
-    const modalContent = {
-      barcode: {
-        title: "Barcode Scanning + SAP (Endress+Hauser)",
-        body: `
-          <p>
-            This project focused on moving away from manual entry into a workflow that could scale.
-            I coordinated stakeholders across the Gas Measurement team and external software vendors, and I led meetings to keep
-            decisions moving and remove blockers.
-          </p>
+    <div class="hero-content">
 
-          <div class="stat-row">
-            <div class="stat"><div class="stat-top">Manual entry</div><div class="stat-big">↓ 75%</div></div>
-            <div class="stat"><div class="stat-top">Fulfillment speed</div><div class="stat-big">↑ 40%</div></div>
-            <div class="stat"><div class="stat-top">Improvements</div><div class="stat-big">3 shipped</div></div>
+      <div class="pill">
+        <span class="status-dot"></span>
+        Incoming @ KPMG · Winter 2027
+      </div>
+
+      <p class="eyebrow hero-eyebrow">HELLO, I'M BRANDON TRAN</p>
+
+      <h1>
+        Business-minded.<br>
+        Technology-driven.<br>
+        <span class="gradient">Always curious.</span>
+      </h1>
+
+      <p class="hero-description">
+        I'm a Management Information Systems and Marketing
+        student at the University of Houston, exploring how
+        technology, data, and strategy can make businesses
+        work better.
+      </p>
+
+      <p class="hero-description">
+        From SAP workflows and enterprise controls to
+        building websites and developing business strategies,
+        I enjoy figuring out how things work and finding
+        ways to improve them.
+      </p>
+
+      <div class="actions">
+        <a class="primary" href="#experience">Explore my experience ↘</a>
+        <a class="secondary" href="resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
+        <a class="secondary" href="#contact">Let's connect</a>
+      </div>
+
+      <div class="hero-meta">
+        <span>📍 Houston, Texas</span>
+        <span>University of Houston · Bauer</span>
+      </div>
+
+    </div>
+
+    <div class="profile-card card">
+
+      <div class="profile-top">
+        <span class="eyebrow">A LITTLE ABOUT ME</span>
+        <span class="status-dot"></span>
+      </div>
+
+      <div class="avatar">
+        <img src="headshot.jpg" alt="Brandon Tran">
+      </div>
+
+      <h2>Brandon Tran</h2>
+      <p class="muted">Technology · Consulting · Strategy</p>
+
+      <div class="tags centered">
+        <span>MIS & Marketing</span>
+        <span>Business Systems</span>
+        <span>Digital Transformation</span>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-info">
+        <span>Next chapter</span>
+        <strong>KPMG</strong>
+      </div>
+
+      <div class="profile-info">
+        <span>Previously</span>
+        <strong>RSM · Endress+Hauser</strong>
+      </div>
+
+      <div class="profile-info">
+        <span>Based in</span>
+        <strong>Houston, TX</strong>
+      </div>
+
+      <div class="actions centered">
+        <a class="secondary" href="mailto:BrandoonTran6006@gmail.com">Email ↗</a>
+        <a class="secondary" href="https://github.com/Brandontran6006" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COMPANY STRIP -->
+
+  <section class="company-strip reveal">
+    <p class="eyebrow">ORGANIZATIONS I'VE WORKED WITH OR WILL BE JOINING</p>
+
+    <div class="companies">
+      <span class="kpmg-text">KPMG</span>
+      <span class="rsm-text">RSM</span>
+      <span>Endress+Hauser</span>
+      <span>CUBIO</span>
+      <span>Tran Systems Advisory</span>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+
+  <section class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">01 / IMPACT</p>
+      <h2>Results that <span class="gradient">matter.</span></h2>
+      <p>Selected outcomes from my professional experience.</p>
+    </div>
+
+    <div class="stats-grid">
+
+      <article class="stat-card card">
+        <span class="stat-icon">↗</span>
+        <div class="stat-number" data-count="75" data-suffix="%">75%</div>
+        <h3>Less manual entry</h3>
+        <p>Endress+Hauser · SAP integration</p>
+      </article>
+
+      <article class="stat-card card">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-number" data-count="40" data-suffix="%">40%</div>
+        <h3>Faster fulfillment</h3>
+        <p>Endress+Hauser · Process improvement</p>
+      </article>
+
+      <article class="stat-card card">
+        <span class="stat-icon">✓</span>
+        <div class="stat-number" data-count="30" data-suffix="+">30+</div>
+        <h3>Engagement deliverables</h3>
+        <p>RSM · Technology risk consulting</p>
+      </article>
+
+      <article class="stat-card card">
+        <span class="stat-icon">⌘</span>
+        <div class="stat-number" data-count="4" data-suffix="+">4+</div>
+        <h3>Client websites</h3>
+        <p>Tran Systems Advisory</p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about" class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">02 / ABOUT ME</p>
+      <h2>More than a <span class="gradient">résumé.</span></h2>
+    </div>
+
+    <div class="grid2">
+
+      <article class="card">
+        <span class="card-icon">◎</span>
+        <h3>What drives me</h3>
+
+        <p>
+          I've always been curious about what's happening
+          behind the scenes of a business: the systems
+          people rely on, the data behind decisions, and
+          the processes that keep everything moving.
+        </p>
+
+        <p>
+          My experiences have taken me through enterprise
+          systems, technology risk, business strategy,
+          analytics, and entrepreneurship. What connects
+          all of them is my interest in solving problems
+          that have a real impact.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-icon">✦</span>
+        <h3>Outside of work</h3>
+
+        <p>
+          When I'm not working or studying, you'll probably
+          find me playing pickleball, working out, exploring
+          new food spots, or planning my next road trip.
+        </p>
+
+        <p>
+          I also enjoy mentoring other students and sharing
+          what I've learned throughout my own professional
+          journey.
+        </p>
+
+        <div class="tags">
+          <span>Pickleball</span>
+          <span>Travel</span>
+          <span>Fitness</span>
+          <span>Foodie</span>
+          <span>Mentorship</span>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience" class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">03 / EXPERIENCE</p>
+      <h2>My professional <span class="gradient">journey.</span></h2>
+      <p>Different industries, new challenges, and a lot of learning along the way.</p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- KPMG -->
+
+      <article class="experience-card card">
+
+        <div class="company-logo kpmg">KPMG</div>
+
+        <div class="experience-content">
+
+          <div class="experience-top">
+            <span class="eyebrow">WINTER 2027 · DALLAS, TX</span>
+            <span class="badge incoming">Incoming</span>
           </div>
 
-          <h3>My role</h3>
-          <ul>
-            <li>Main point of contact between internal stakeholders and vendors</li>
-            <li>Coordinated and led vendor meetings to align requirements and timelines</li>
-            <li>Supported SAP-adjacent workflow improvements to streamline fulfillment</li>
-          </ul>
-        `
-      },
+          <h3>KPMG LLP</h3>
 
-      expedited: {
-        title: "Expedited Orders Analytics (Endress+Hauser)",
-        body: `
+          <h4>Incoming Compliance Advisory Intern - Global Mobility Service</h4>
+
           <p>
-            I analyzed expedited order trends to understand what was driving urgency and where the process was breaking down.
-            The goal was to help production treat expedites as exceptions, not the default.
+            Joining KPMG's Global Mobility Services Compliance
+            Center in January 2027 to gain experience in
+            global mobility compliance and professional services.
           </p>
 
-          <div class="stat-row">
-            <div class="stat"><div class="stat-top">Records analyzed</div><div class="stat-big">120k+</div></div>
-            <div class="stat"><div class="stat-top">Urgent requests</div><div class="stat-big">↓ 25%</div></div>
-            <div class="stat"><div class="stat-top">Reporting time</div><div class="stat-big">↓ 40%</div></div>
+          <div class="tags">
+            <span>Global Mobility</span>
+            <span>Compliance</span>
+            <span>Professional Services</span>
           </div>
 
-          <h3>What I did</h3>
-          <ul>
-            <li>Analyzed 120,000+ order records to identify bottlenecks and root causes</li>
-            <li>Built automated dashboards using Excel VBA and Power BI</li>
-            <li>Created reporting leaders could use for planning and prioritization</li>
-          </ul>
-        `
-      },
+          <button class="text-btn" data-modal="kpmg">
+            Explore experience ↗
+          </button>
 
-      meta: {
-        title: "Meta AI Case Project (Business Planning Consultant)",
-        body: `
-          <p>
-            Built an AI moderation workflow with human-in-the-loop checkpoints. The focus was scale, consistent decisioning,
-            and clear ownership of edge cases.
-          </p>
+        </div>
 
-          <div class="stat-row">
-            <div class="stat"><div class="stat-top">Backlog</div><div class="stat-big">↓ 20%*</div></div>
-            <div class="stat"><div class="stat-top">Review costs</div><div class="stat-big">↓ 12%*</div></div>
-            <div class="stat"><div class="stat-top">Efficiency</div><div class="stat-big">↑ 30%*</div></div>
+      </article>
+
+      <!-- RSM -->
+
+      <article class="experience-card card">
+
+        <div class="company-logo rsm">RSM</div>
+
+        <div class="experience-content">
+
+          <div class="experience-top">
+            <span class="eyebrow">JUN – AUG 2026 · HOUSTON, TX</span>
+            <span class="badge">Completed</span>
           </div>
 
-          <p style="margin-top:10px; color: rgba(255,255,255,.66); font-weight: 650;">
-            *Projected impact from pilot recommendations.
-          </p>
+          <h3>RSM US LLP</h3>
+          <h4>Technology Risk Consulting Intern</h4>
 
-          <h3>What we built</h3>
-          <ul>
-            <li>AI-driven moderation workflow with human validation at key points</li>
-            <li>Operating model focused on scale, consistency, and accountability</li>
-            <li>Recommendations structured for pilot-to-scale rollout</li>
-          </ul>
-        `
-      },
-
-      tranweb: {
-        title: "Tran Web Advisory — Client Portfolio Websites",
-        body: `
           <p>
-            I started <strong>Tran Web Advisory</strong> to build modern portfolio websites for students and early-career professionals.
-            I handle the full build end-to-end — layout, copy flow, implementation, and GitHub Pages deployment.
+            Supported technology risk consulting engagements
+            involving SOX 404 compliance, IT general controls,
+            enterprise applications, and internal audit.
+            Completed 30+ engagement deliverables.
           </p>
 
-          <div class="stat-row">
-            <div class="stat"><div class="stat-top">Clients</div><div class="stat-big">4</div></div>
-            <div class="stat"><div class="stat-top">Revenue</div><div class="stat-big">$450+</div></div>
-            <div class="stat"><div class="stat-top">Platform</div><div class="stat-big">GitHub Pages</div></div>
+          <div class="tags">
+            <span>SOX 404</span>
+            <span>ITGC</span>
+            <span>Access Management</span>
+            <span>IT Audit</span>
           </div>
 
-          <h3>Highlights</h3>
-          <ul>
-            <li><strong>Built</strong> and delivered <strong>4</strong> custom portfolio websites for paying clients, bringing in <strong>$450+ revenue</strong> through repeatable delivery.</li>
-            <li><strong>Translated</strong> resumes into scannable sections + project case studies, <strong>improving readability</strong> with “what I did / results / tools” formatting.</li>
-            <li><strong>Shipped</strong> responsive sites with clean UI polish (spacing, typography, hover states) so pages feel <strong>modern</strong> instead of templated.</li>
-          </ul>
+          <button class="text-btn" data-modal="rsm">
+            Explore experience ↗
+          </button>
 
-          <h3>Client example (Katherine)</h3>
-          <p style="margin: 0; color: rgba(255,255,255,.70); font-weight: 650;">
-            Pastel theme + bento layout + interactive case study.
+        </div>
+
+      </article>
+
+      <!-- TRAN SYSTEMS ADVISORY -->
+
+      <article class="experience-card card">
+
+        <div class="company-logo tsa">TS</div>
+
+        <div class="experience-content">
+
+          <div class="experience-top">
+            <span class="eyebrow">FEB 2026 – PRESENT</span>
+            <span class="badge incoming">Current</span>
+          </div>
+
+          <h3>Tran Systems Advisory</h3>
+          <h4>Founder & Web Consultant</h4>
+
+          <p>
+            Founded an independent web consulting initiative
+            focused on helping clients build a stronger
+            digital presence through responsive websites,
+            personalized design, and practical technology solutions.
           </p>
 
-          <img src="./katherine-client.jpeg" alt="Katherine client website screenshot" />
-        `
-      }
-    };
+          <div class="tags">
+            <span>Entrepreneurship</span>
+            <span>Web Development</span>
+            <span>Client Consulting</span>
+            <span>Digital Strategy</span>
+          </div>
 
-    function openModal(key) {
-      const content = modalContent[key];
-      if (!content) return;
-      modalTitle.textContent = content.title;
-      modalBody.innerHTML = content.body;
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
+          <button class="text-btn" data-modal="tsa">
+            Explore experience ↗
+          </button>
 
-    function closeModal() {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-    }
+        </div>
 
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-modal]");
-      if (btn) openModal(btn.getAttribute("data-modal"));
+      </article>
 
-      if (e.target.matches("[data-close]")) closeModal();
+      <!-- ENDRESS+HAUSER -->
 
-      // Click modal image to open full-size
-      const img = e.target.closest(".modal-body img");
-      if (img) window.open(img.getAttribute("src"), "_blank", "noopener");
-    });
+      <article class="experience-card card">
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
-    });
-  </script>
+        <div class="company-logo eh">E+H</div>
+
+        <div class="experience-content">
+
+          <div class="experience-top">
+            <span class="eyebrow">SUMMER 2025 · HOUSTON, TX</span>
+            <span class="badge">Completed</span>
+          </div>
+
+          <h3>Endress+Hauser</h3>
+          <h4>Business Systems Analyst Intern</h4>
+
+          <p>
+            Supported enterprise systems and operational
+            improvement initiatives within the Gas Measurement
+            division, working with SAP workflows, external
+            vendors, and business intelligence tools.
+          </p>
+
+          <div class="tags">
+            <span>SAP S/4HANA</span>
+            <span>Power BI</span>
+            <span>Excel VBA</span>
+            <span>Process Automation</span>
+          </div>
+
+          <button class="text-btn" data-modal="eh">
+            Explore experience ↗
+          </button>
+
+        </div>
+
+      </article>
+
+      <!-- CUBIO -->
+
+      <article class="experience-card card">
+
+        <div class="company-logo cubio">C</div>
+
+        <div class="experience-content">
+
+          <div class="experience-top">
+            <span class="eyebrow">SEP – NOV 2024</span>
+            <span class="badge">Completed</span>
+          </div>
+
+          <h3>CUBIO Innovation Hub</h3>
+          <h4>Business Strategy Analyst</h4>
+
+          <p>
+            Collaborated with an eight-person team to conduct
+            business research, evaluate strategic opportunities,
+            and present actionable recommendations to leadership.
+          </p>
+
+          <div class="tags">
+            <span>Business Strategy</span>
+            <span>Market Research</span>
+            <span>Executive Presentations</span>
+          </div>
+
+          <button class="text-btn" data-modal="cubio">
+            Explore experience ↗
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects" class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">04 / SELECTED WORK</p>
+      <h2>Ideas into <span class="gradient">impact.</span></h2>
+      <p>Explore my projects by area of expertise.</p>
+    </div>
+
+    <div class="filters" aria-label="Filter projects">
+      <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
+      <button class="filter" data-filter="systems" aria-pressed="false">Systems</button>
+      <button class="filter" data-filter="analytics" aria-pressed="false">Analytics</button>
+      <button class="filter" data-filter="risk" aria-pressed="false">Risk & Controls</button>
+      <button class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
+      <button class="filter" data-filter="web" aria-pressed="false">Web Development</button>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card card" data-category="systems">
+
+        <div class="project-visual visual-purple">
+          <span class="visual-symbol">⌘</span>
+          <span class="visual-label">ERP & AUTOMATION</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">ENDRESS+HAUSER</p>
+          <h3>SAP Barcode Integration</h3>
+          <p>
+            Improving fulfillment workflows through barcode
+            scanning and enterprise systems integration.
+          </p>
+          <div class="project-impact">75% less manual data entry</div>
+          <button class="text-btn" data-modal="barcode">View case study ↗</button>
+        </div>
+
+      </article>
+
+      <article class="project-card card" data-category="analytics">
+
+        <div class="project-visual visual-green">
+          <span class="visual-symbol">▥</span>
+          <span class="visual-label">BUSINESS INTELLIGENCE</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">ENDRESS+HAUSER</p>
+          <h3>Expedited Order Analytics</h3>
+          <p>
+            Turning operational data into actionable insights
+            using automated reporting and dashboards.
+          </p>
+          <div class="project-impact">120,000+ records analyzed</div>
+          <button class="text-btn" data-modal="expedited">View case study ↗</button>
+        </div>
+
+      </article>
+
+      <article class="project-card card" data-category="risk">
+
+        <div class="project-visual visual-blue">
+          <span class="visual-symbol">◇</span>
+          <span class="visual-label">TECHNOLOGY RISK</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">RSM US LLP</p>
+          <h3>Enterprise IT Controls</h3>
+          <p>
+            Supporting technology risk assessments and
+            controls testing across enterprise applications.
+          </p>
+          <div class="project-impact">30+ engagement deliverables</div>
+          <button class="text-btn" data-modal="rsm">View case study ↗</button>
+        </div>
+
+      </article>
+
+      <article class="project-card card" data-category="strategy">
+
+        <div class="project-visual visual-orange">
+          <span class="visual-symbol">✳</span>
+          <span class="visual-label">AI & BUSINESS STRATEGY</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">ABSA META CASE COMPETITION</p>
+          <h3>AI Content Moderation Strategy</h3>
+          <p>
+            Designing an AI-enabled operating model with
+            human-in-the-loop validation and scalable workflows.
+          </p>
+          <div class="project-impact">30% projected efficiency improvement</div>
+          <button class="text-btn" data-modal="meta">View case study ↗</button>
+        </div>
+
+      </article>
+
+      <article class="project-card card" data-category="web">
+
+        <div class="project-visual visual-purple">
+          <span class="visual-symbol">&lt;/&gt;</span>
+          <span class="visual-label">DIGITAL DEVELOPMENT</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">TRAN SYSTEMS ADVISORY</p>
+          <h3>Client Website Development</h3>
+          <p>
+            Building personalized, responsive websites
+            that help clients establish their digital presence.
+          </p>
+          <div class="project-impact">4+ client websites</div>
+          <button class="text-btn" data-modal="tsa">View case study ↗</button>
+        </div>
+
+      </article>
+
+      <article class="project-card card" data-category="strategy">
+
+        <div class="project-visual visual-green">
+          <span class="visual-symbol">◎</span>
+          <span class="visual-label">STRATEGIC CONSULTING</span>
+        </div>
+
+        <div class="project-body">
+          <p class="eyebrow">CUBIO INNOVATION HUB</p>
+          <h3>Business Growth Strategy</h3>
+          <p>
+            Evaluating business opportunities and translating
+            research into executive-facing recommendations.
+          </p>
+          <div class="project-impact">3 strategic recommendations</div>
+          <button class="text-btn" data-modal="cubio">View case study ↗</button>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">05 / BEHIND THE SCENES</p>
+      <h2>The people and <span class="gradient">experiences.</span></h2>
+    </div>
+
+    <div class="grid2">
+
+      <figure class="photo-card card">
+        <img src="eh-team.jpg" alt="Endress+Hauser internship team" loading="lazy">
+        <figcaption>
+          <strong>Endress+Hauser</strong>
+          <span>Summer 2025 · Gas Measurement Division</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card card">
+        <img src="katherine-client.jpeg" alt="Tran Systems Advisory client project" loading="lazy">
+        <figcaption>
+          <strong>Tran Systems Advisory</strong>
+          <span>Client collaboration and website development</span>
+        </figcaption>
+      </figure>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills" class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">06 / TOOLKIT</p>
+      <h2>What I bring <span class="gradient">to the table.</span></h2>
+    </div>
+
+    <div class="grid3">
+
+      <article class="card skill-card">
+        <span class="card-icon">⌘</span>
+        <h3>Technology & Analytics</h3>
+
+        <div class="tags">
+          <span>SAP S/4HANA</span>
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Microsoft Excel</span>
+          <span>VBA</span>
+          <span>SQL</span>
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Java</span>
+          <span>GitHub</span>
+        </div>
+      </article>
+
+      <article class="card skill-card">
+        <span class="card-icon">◇</span>
+        <h3>Risk & Enterprise Systems</h3>
+
+        <div class="tags">
+          <span>ITGC Testing</span>
+          <span>SOX 404</span>
+          <span>Access Reviews</span>
+          <span>User Provisioning</span>
+          <span>Change Management</span>
+          <span>Job Monitoring</span>
+          <span>Active Directory</span>
+          <span>Workday</span>
+          <span>Control Documentation</span>
+        </div>
+      </article>
+
+      <article class="card skill-card">
+        <span class="card-icon">✦</span>
+        <h3>Consulting & Strategy</h3>
+
+        <div class="tags">
+          <span>Process Improvement</span>
+          <span>Stakeholder Management</span>
+          <span>Business Analysis</span>
+          <span>Project Management</span>
+          <span>Market Research</span>
+          <span>Digital Marketing</span>
+          <span>Data Storytelling</span>
+          <span>Executive Presentations</span>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education" class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">07 / EDUCATION & LEADERSHIP</p>
+      <h2>Always <span class="gradient">learning.</span></h2>
+    </div>
+
+    <article class="card education-card">
+
+      <div class="company-logo uh">UH</div>
+
+      <div>
+        <p class="eyebrow">C. T. BAUER COLLEGE OF BUSINESS</p>
+        <h3>University of Houston</h3>
+        <h4>Bachelor of Business Administration</h4>
+
+        <p>
+          Double Major in Management Information Systems
+          and Marketing
+        </p>
+
+        <div class="tags">
+          <span>3.976 GPA</span>
+          <span>First-Generation College Student</span>
+          <span>Bauer College of Business</span>
+        </div>
+      </div>
+
+    </article>
+
+    <div class="grid2 leadership-grid">
+
+      <article class="card">
+        <p class="eyebrow">FALL 2026</p>
+        <h3>ABSA Peer Mentor</h3>
+
+        <p>
+          Supporting students through professional
+          development, résumé guidance, internship
+          preparation, and navigating college life.
+        </p>
+
+        <div class="tags">
+          <span>Mentorship</span>
+          <span>Leadership</span>
+          <span>Career Development</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">FALL 2025</p>
+        <h3>ABSA Meta Case Competition</h3>
+
+        <p>
+          Collaborated on a business planning case focused
+          on AI-enabled content moderation, operational
+          efficiency, and scalable implementation.
+        </p>
+
+        <button class="text-btn" data-modal="meta">
+          Explore project ↗
+        </button>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">STUDENT INVOLVEMENT</p>
+        <h3>MIS Student Organization</h3>
+
+        <p>
+          Exploring professional development opportunities
+          and building connections within the technology
+          and business systems community.
+        </p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">2023 – 2024</p>
+        <h3>Challenger First-Gen Scholar</h3>
+
+        <p>
+          Participated in a community supporting
+          first-generation college students through
+          academic and professional development.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATIONS -->
+
+  <section class="section reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">08 / PROFESSIONAL DEVELOPMENT</p>
+      <h2>Beyond the <span class="gradient">classroom.</span></h2>
+    </div>
+
+    <div class="grid3">
+
+      <article class="card certification">
+        <span class="card-icon">✦</span>
+        <h3>Azure AI Essentials Professional Certificate</h3>
+        <p>Artificial intelligence and cloud fundamentals.</p>
+      </article>
+
+      <article class="card certification">
+        <span class="card-icon">⌘</span>
+        <h3>Career Essentials in Software Development</h3>
+        <p>Microsoft · Software development fundamentals.</p>
+      </article>
+
+      <article class="card certification">
+        <span class="card-icon">◇</span>
+        <h3>CISA Candidate</h3>
+        <p>Working toward Certified Information Systems Auditor certification.</p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="section reveal">
+
+    <div class="contact-card card">
+
+      <p class="eyebrow">09 / LET'S CONNECT</p>
+
+      <h2>Good things start with<br>
+        <span class="gradient">a conversation.</span>
+      </h2>
+
+      <p>
+        Whether it's about technology, consulting,
+        a potential project, or just getting to know
+        each other, I'm always happy to connect.
+      </p>
+
+      <div class="actions centered">
+        <a class="primary" href="mailto:BrandoonTran6006@gmail.com">Send me an email ↗</a>
+        <button class="secondary" id="copyEmail">Copy email</button>
+        <a class="secondary" href="resume.pdf" download>Download résumé ↓</a>
+        <a class="secondary" href="https://github.com/Brandontran6006" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    <div>
+      <strong>Brandon Tran</strong>
+      <p>Designed and built by me.</p>
+    </div>
+
+    <div>
+      © <span id="year"></span> Brandon Tran
+    </div>
+
+  </footer>
+
+</main>
+
+<!-- CASE STUDY POPUP -->
+
+<dialog id="modal" class="modal">
+
+  <div class="modal-header">
+
+    <div>
+      <p class="eyebrow">EXPERIENCE / CASE STUDY</p>
+      <h2 id="modalTitle"></h2>
+    </div>
+
+    <button class="icon-btn" id="closeModal" aria-label="Close popup">✕</button>
+
+  </div>
+
+  <div id="modalBody" class="modal-body"></div>
+
+  <div class="modal-footer">
+    <button class="secondary" id="closeModalBottom">Close case study</button>
+  </div>
+
+</dialog>
+
+<button id="backTop" class="back-top" aria-label="Back to top">↑</button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
