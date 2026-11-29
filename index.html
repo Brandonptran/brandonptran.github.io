@@ -1,196 +1,298 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Brandon Tran — Technology, business systems, consulting, and strategy portfolio.">
-  <title>Brandon Tran | Portfolio</title>
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Brandon Tran — MIS and Marketing student with experience in technology consulting, enterprise systems, risk, analytics, and digital strategy.">
+  <meta property="og:title" content="Brandon Tran | Professional Portfolio">
+  <meta property="og:description" content="Exploring the intersection of business, technology, and strategy.">
+  <meta property="og:url" content="https://brandonptran.github.io/">
+  <meta property="og:type" content="website">
+
+  <title>Brandon Tran — Business & Technology</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='25' font-family='Arial' font-weight='bold' fill='white'%3EBT%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="nav">
-  <div class="container nav-inner">
-    <a class="logo" href="#home">
-      <span class="logo-dot"></span>
-      Brandon Tran
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="ambient ambient-one" aria-hidden="true"></div>
+<div class="ambient ambient-two" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+
+<header class="header">
+
+  <div class="nav container">
+
+    <a href="#home" class="brand" aria-label="Brandon Tran home">
+      <span class="brand-mark">BT<span>.</span></span>
+      <span class="brand-name">Brandon Tran</span>
     </a>
 
-    <nav class="links">
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
+      <a href="#work">Selected work</a>
       <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <div class="nav-actions">
-      <button id="theme" class="icon-btn" aria-label="Toggle theme">☀</button>
-      <a class="primary" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-      <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-tools">
+
+      <button id="commandButton" class="command-trigger" aria-label="Open quick navigation">
+        <span>⌕</span>
+        <kbd>⌘ K</kbd>
+      </button>
+
+      <button id="themeButton" class="icon-button" aria-label="Switch to light mode">
+        ☀
+      </button>
+
+      <a href="resume.pdf" target="_blank" rel="noopener" class="button button-small nav-resume">
+        Résumé <span>↗</span>
+      </a>
+
+      <button id="menuButton" class="icon-button mobile-toggle" aria-label="Open menu" aria-expanded="false">
+        ☰
+      </button>
+
     </div>
+
   </div>
 
-  <nav id="mobileMenu" class="mobile">
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
+    <a href="#work">Selected work</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
   </nav>
 
-  <div id="progress"></div>
+  <div id="scrollProgress" class="scroll-progress"></div>
+
 </header>
 
-<main id="home" class="container">
+<main id="main" class="container">
 
   <!-- HERO -->
 
-  <section class="hero reveal">
+  <section id="home" class="hero">
 
-    <div class="hero-content">
+    <div class="hero-copy reveal">
 
-      <div class="pill">
+      <div class="status-pill">
         <span class="status-dot"></span>
-        Incoming @ KPMG · Winter 2027
+        Incoming at KPMG · Winter 2027
       </div>
 
-      <p class="eyebrow hero-eyebrow">HELLO, I'M BRANDON TRAN</p>
+      <p class="eyebrow hero-label">
+        BUSINESS × TECHNOLOGY × STRATEGY
+      </p>
 
       <h1>
-        Business-minded.<br>
-        Technology-driven.<br>
-        <span class="gradient">Always curious.</span>
+        Hi, I'm Brandon<span class="accent">.</span>
       </h1>
 
+      <h2 class="hero-subtitle">
+        Connecting business problems
+        <span class="gradient-text">with technology solutions.</span>
+      </h2>
+
       <p class="hero-description">
-        I'm a Management Information Systems and Marketing
-        student at the University of Houston, exploring how
-        technology, data, and strategy can make businesses
-        work better.
+        I'm a Management Information Systems and Marketing student
+        at the University of Houston with experience across technology
+        consulting, enterprise systems, risk, analytics, and digital strategy.
       </p>
 
       <p class="hero-description">
-        From SAP workflows and enterprise controls to
-        building websites and developing business strategies,
-        I enjoy figuring out how things work and finding
-        ways to improve them.
+        I enjoy understanding how businesses operate, identifying
+        what could work better, and turning those insights into
+        practical solutions.
       </p>
 
-      <div class="actions">
-        <a class="primary" href="#experience">Explore my experience ↘</a>
-        <a class="secondary" href="resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
-        <a class="secondary" href="#contact">Let's connect</a>
+      <div class="button-group">
+        <a href="#experience" class="button button-primary">
+          Explore my experience <span>↘</span>
+        </a>
+
+        <a href="resume.pdf" target="_blank" rel="noopener" class="button button-secondary">
+          View résumé <span>↗</span>
+        </a>
       </div>
 
-      <div class="hero-meta">
-        <span>📍 Houston, Texas</span>
-        <span>University of Houston · Bauer</span>
+      <div class="social-links">
+
+        <a href="https://www.linkedin.com/in/btran123/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.5 8.5H3V21h3.5V8.5zM4.75 3a2 2 0 100 4 2 2 0 000-4zM21 13.8c0-3.8-2-5.6-4.7-5.6-2.2 0-3.2 1.2-3.7 2V8.5H9.2V21h3.5v-6.2c0-1.6.3-3.2 2.3-3.2s2.5 1.8 2.5 3.3V21H21z"/>
+          </svg>
+          LinkedIn
+        </a>
+
+        <a href="https://github.com/brandonptran" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .8a11.2 11.2 0 00-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 015.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0012 .8z"/>
+          </svg>
+          GitHub
+        </a>
+
+        <a href="mailto:Brandonptran27@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <path d="m3 7 9 6 9-6"/>
+          </svg>
+          Email
+        </a>
+
       </div>
 
     </div>
 
-    <div class="profile-card card">
+    <aside class="profile-card panel reveal">
 
-      <div class="profile-top">
-        <span class="eyebrow">A LITTLE ABOUT ME</span>
-        <span class="status-dot"></span>
+      <div class="profile-header">
+        <span class="mono">PERSONAL PROFILE</span>
+        <span class="profile-index">01 / 01</span>
       </div>
 
-      <div class="avatar">
-        <img src="headshot.jpg" alt="Brandon Tran">
+      <div class="portrait">
+        <img src="headshot.jpg" alt="Brandon Tran" fetchpriority="high">
+        <span class="portrait-corner corner-tl"></span>
+        <span class="portrait-corner corner-br"></span>
       </div>
 
-      <h2>Brandon Tran</h2>
-      <p class="muted">Technology · Consulting · Strategy</p>
-
-      <div class="tags centered">
-        <span>MIS & Marketing</span>
-        <span>Business Systems</span>
-        <span>Digital Transformation</span>
+      <div class="profile-name">
+        <h3>Brandon Tran</h3>
+        <span class="verified-mark" title="Personal portfolio">✦</span>
       </div>
 
-      <div class="profile-divider"></div>
+      <p class="muted">Technology & Business Professional</p>
 
-      <div class="profile-info">
-        <span>Next chapter</span>
-        <strong>KPMG</strong>
+      <div class="profile-details">
+
+        <div>
+          <span>Location</span>
+          <strong>Houston, Texas</strong>
+        </div>
+
+        <div>
+          <span>University</span>
+          <strong>UH · Bauer</strong>
+        </div>
+
+        <div>
+          <span>Degree</span>
+          <strong>MIS & Marketing</strong>
+        </div>
+
+        <div>
+          <span>Next chapter</span>
+          <strong class="accent">KPMG</strong>
+        </div>
+
       </div>
 
-      <div class="profile-info">
-        <span>Previously</span>
-        <strong>RSM · Endress+Hauser</strong>
-      </div>
+      <a href="#contact" class="profile-connect">
+        Let's connect <span>↗</span>
+      </a>
 
-      <div class="profile-info">
-        <span>Based in</span>
-        <strong>Houston, TX</strong>
-      </div>
-
-      <div class="actions centered">
-        <a class="secondary" href="mailto:BrandoonTran6006@gmail.com">Email ↗</a>
-        <a class="secondary" href="https://github.com/Brandontran6006" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-
-    </div>
+    </aside>
 
   </section>
 
-  <!-- COMPANY STRIP -->
+  <!-- ORGANIZATIONS -->
 
-  <section class="company-strip reveal">
-    <p class="eyebrow">ORGANIZATIONS I'VE WORKED WITH OR WILL BE JOINING</p>
+  <section class="organization-strip reveal" aria-label="Professional organizations">
 
-    <div class="companies">
-      <span class="kpmg-text">KPMG</span>
-      <span class="rsm-text">RSM</span>
+    <p class="mono">MY PROFESSIONAL JOURNEY</p>
+
+    <div class="organization-list">
+      <span class="wordmark-kpmg">KPMG</span>
+      <span class="wordmark-rsm">RSM</span>
       <span>Endress+Hauser</span>
       <span>CUBIO</span>
       <span>Tran Systems Advisory</span>
     </div>
+
   </section>
 
-  <!-- IMPACT -->
+  <!-- IMPACT DASHBOARD -->
 
-  <section class="section reveal">
+  <section id="impact" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">01 / IMPACT</p>
-      <h2>Results that <span class="gradient">matter.</span></h2>
-      <p>Selected outcomes from my professional experience.</p>
+
+      <div>
+        <p class="eyebrow"><span>01</span> / PROFESSIONAL IMPACT</p>
+        <h2>Work that makes a difference<span class="accent">.</span></h2>
+      </div>
+
+      <p>Selected measurable outcomes from my experience.</p>
+
     </div>
 
-    <div class="stats-grid">
+    <div class="impact-grid">
 
-      <article class="stat-card card">
-        <span class="stat-icon">↗</span>
-        <div class="stat-number" data-count="75" data-suffix="%">75%</div>
-        <h3>Less manual entry</h3>
-        <p>Endress+Hauser · SAP integration</p>
+      <article class="panel metric-card">
+        <div class="metric-top">
+          <span class="mono">PROCESS AUTOMATION</span>
+          <span class="metric-symbol">↗</span>
+        </div>
+        <strong class="metric-value" data-count="75" data-suffix="%">75%</strong>
+        <h3>Less manual processing time</h3>
+        <p>Endress+Hauser · SAP workflows</p>
+        <div class="metric-track"><span style="--fill:75%"></span></div>
       </article>
 
-      <article class="stat-card card">
-        <span class="stat-icon">⚡</span>
-        <div class="stat-number" data-count="40" data-suffix="%">40%</div>
-        <h3>Faster fulfillment</h3>
-        <p>Endress+Hauser · Process improvement</p>
+      <article class="panel metric-card">
+        <div class="metric-top">
+          <span class="mono">TECHNOLOGY RISK</span>
+          <span class="metric-symbol">◇</span>
+        </div>
+        <strong class="metric-value" data-count="28">28</strong>
+        <h3>IT processes and controls evaluated</h3>
+        <p>RSM · 9+ enterprise applications</p>
+        <div class="mini-grid" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
       </article>
 
-      <article class="stat-card card">
-        <span class="stat-icon">✓</span>
-        <div class="stat-number" data-count="30" data-suffix="+">30+</div>
-        <h3>Engagement deliverables</h3>
-        <p>RSM · Technology risk consulting</p>
+      <article class="panel metric-card">
+        <div class="metric-top">
+          <span class="mono">DATA ANALYTICS</span>
+          <span class="metric-symbol">▥</span>
+        </div>
+        <strong class="metric-value" data-count="120" data-suffix="K+">120K+</strong>
+        <h3>SAP records analyzed</h3>
+        <p>Endress+Hauser · Operational analytics</p>
+        <svg class="sparkline" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 27 L22 24 L44 27 L66 15 L88 19 L110 10 L132 14 L154 5 L176 9 L200 2" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
       </article>
 
-      <article class="stat-card card">
-        <span class="stat-icon">⌘</span>
-        <div class="stat-number" data-count="4" data-suffix="+">4+</div>
-        <h3>Client websites</h3>
-        <p>Tran Systems Advisory</p>
+      <article class="panel metric-card">
+        <div class="metric-top">
+          <span class="mono">BUSINESS INTELLIGENCE</span>
+          <span class="metric-symbol">⌁</span>
+        </div>
+        <strong class="metric-value" data-count="40" data-suffix="%">40%</strong>
+        <h3>Reduction in reporting time</h3>
+        <p>Endress+Hauser · Power BI & Excel</p>
+        <div class="metric-track"><span style="--fill:40%"></span></div>
       </article>
 
     </div>
@@ -202,104 +304,140 @@
   <section id="about" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">02 / ABOUT ME</p>
-      <h2>More than a <span class="gradient">résumé.</span></h2>
+      <div>
+        <p class="eyebrow"><span>02</span> / ABOUT ME</p>
+        <h2>Curiosity is where it starts<span class="accent">.</span></h2>
+      </div>
     </div>
 
-    <div class="grid2">
+    <div class="about-grid">
 
-      <article class="card">
-        <span class="card-icon">◎</span>
-        <h3>What drives me</h3>
+      <article class="panel about-main">
+
+        <span class="section-icon">◎</span>
+
+        <h3>A little about how I think.</h3>
 
         <p>
-          I've always been curious about what's happening
-          behind the scenes of a business: the systems
-          people rely on, the data behind decisions, and
-          the processes that keep everything moving.
+          I've always been curious about what's happening behind the
+          scenes of a business — the systems people rely on, the data
+          behind decisions, and the processes that keep everything moving.
         </p>
 
         <p>
-          My experiences have taken me through enterprise
-          systems, technology risk, business strategy,
-          analytics, and entrepreneurship. What connects
-          all of them is my interest in solving problems
-          that have a real impact.
-        </p>
-      </article>
-
-      <article class="card">
-        <span class="card-icon">✦</span>
-        <h3>Outside of work</h3>
-
-        <p>
-          When I'm not working or studying, you'll probably
-          find me playing pickleball, working out, exploring
-          new food spots, or planning my next road trip.
+          That curiosity has taken me from SAP integration and operational
+          analytics to technology risk consulting, business strategy,
+          and building digital solutions for clients.
         </p>
 
         <p>
-          I also enjoy mentoring other students and sharing
-          what I've learned throughout my own professional
-          journey.
+          What I enjoy most is being somewhere between business and
+          technology: understanding a problem, asking the right
+          questions, and finding a solution that actually makes sense.
         </p>
 
         <div class="tags">
-          <span>Pickleball</span>
-          <span>Travel</span>
-          <span>Fitness</span>
-          <span>Foodie</span>
-          <span>Mentorship</span>
+          <span>Problem solving</span>
+          <span>Continuous learning</span>
+          <span>Business transformation</span>
         </div>
+
+      </article>
+
+      <article class="panel about-focus">
+
+        <p class="mono">CURRENT INTERESTS</p>
+
+        <div class="focus-item">
+          <span>01</span>
+          <div>
+            <h3>Technology consulting</h3>
+            <p>Connecting systems with business needs.</p>
+          </div>
+          <span>↗</span>
+        </div>
+
+        <div class="focus-item">
+          <span>02</span>
+          <div>
+            <h3>Digital transformation</h3>
+            <p>Making processes smarter and more efficient.</p>
+          </div>
+          <span>↗</span>
+        </div>
+
+        <div class="focus-item">
+          <span>03</span>
+          <div>
+            <h3>Data & AI automation</h3>
+            <p>Turning information into practical outcomes.</p>
+          </div>
+          <span>↗</span>
+        </div>
+
+        <div class="focus-item">
+          <span>04</span>
+          <div>
+            <h3>Business strategy</h3>
+            <p>Solving problems with the bigger picture in mind.</p>
+          </div>
+          <span>↗</span>
+        </div>
+
       </article>
 
     </div>
 
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- PROFESSIONAL EXPERIENCE -->
 
   <section id="experience" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">03 / EXPERIENCE</p>
-      <h2>My professional <span class="gradient">journey.</span></h2>
-      <p>Different industries, new challenges, and a lot of learning along the way.</p>
+      <div>
+        <p class="eyebrow"><span>03</span> / PROFESSIONAL EXPERIENCE</p>
+        <h2>My career journey<span class="accent">.</span></h2>
+      </div>
+      <p>Real experiences, meaningful challenges, and continuous growth.</p>
     </div>
 
-    <div class="timeline">
+    <div class="experience-list">
 
       <!-- KPMG -->
 
-      <article class="experience-card card">
+      <article class="panel experience-card featured-experience">
 
-        <div class="company-logo kpmg">KPMG</div>
+        <div class="company-mark kpmg">KPMG</div>
 
         <div class="experience-content">
 
-          <div class="experience-top">
-            <span class="eyebrow">WINTER 2027 · DALLAS, TX</span>
-            <span class="badge incoming">Incoming</span>
+          <div class="experience-meta">
+            <span class="mono">JAN 2027 — MAR 2027</span>
+            <span class="status-label"><i></i> Incoming</span>
           </div>
 
           <h3>KPMG LLP</h3>
 
           <h4>Incoming Compliance Advisory Intern - Global Mobility Service</h4>
 
+          <p class="location">Dallas, Texas</p>
+
           <p>
-            Joining KPMG's Global Mobility Services Compliance
-            Center in January 2027 to gain experience in
-            global mobility compliance and professional services.
+            Joining KPMG's Global Mobility Services Compliance Center
+            to gain experience in global mobility compliance,
+            regulatory requirements, and client-facing professional services.
           </p>
 
           <div class="tags">
             <span>Global Mobility</span>
             <span>Compliance</span>
-            <span>Professional Services</span>
+            <span>Risk Assessment</span>
+            <span>Client Services</span>
           </div>
 
-          <button class="text-btn" data-modal="kpmg">
-            Explore experience ↗
+          <button class="detail-button" data-detail="kpmg">
+            About this opportunity <span>↗</span>
           </button>
 
         </div>
@@ -308,74 +446,42 @@
 
       <!-- RSM -->
 
-      <article class="experience-card card">
+      <article class="panel experience-card">
 
-        <div class="company-logo rsm">RSM</div>
+        <div class="company-mark rsm">RSM</div>
 
         <div class="experience-content">
 
-          <div class="experience-top">
-            <span class="eyebrow">JUN – AUG 2026 · HOUSTON, TX</span>
-            <span class="badge">Completed</span>
+          <div class="experience-meta">
+            <span class="mono">JUN 2026 — AUG 2026</span>
+            <span class="neutral-label">Internship</span>
           </div>
 
           <h3>RSM US LLP</h3>
           <h4>Technology Risk Consulting Intern</h4>
+          <p class="location">Houston, Texas</p>
 
           <p>
-            Supported technology risk consulting engagements
-            involving SOX 404 compliance, IT general controls,
-            enterprise applications, and internal audit.
-            Completed 30+ engagement deliverables.
+            Evaluated 28 IT processes and controls across 9+ enterprise
+            applications, supported technology risk assessments,
+            and developed AI-driven automation recommendations.
           </p>
 
+          <div class="experience-highlights">
+            <div><strong>28</strong><span>IT controls and processes</span></div>
+            <div><strong>9+</strong><span>Enterprise applications</span></div>
+            <div><strong>1,200</strong><span>Rows transformed</span></div>
+          </div>
+
           <div class="tags">
-            <span>SOX 404</span>
             <span>ITGC</span>
-            <span>Access Management</span>
-            <span>IT Audit</span>
+            <span>SOX 404</span>
+            <span>Internal Controls</span>
+            <span>AI Automation</span>
           </div>
 
-          <button class="text-btn" data-modal="rsm">
-            Explore experience ↗
-          </button>
-
-        </div>
-
-      </article>
-
-      <!-- TRAN SYSTEMS ADVISORY -->
-
-      <article class="experience-card card">
-
-        <div class="company-logo tsa">TS</div>
-
-        <div class="experience-content">
-
-          <div class="experience-top">
-            <span class="eyebrow">FEB 2026 – PRESENT</span>
-            <span class="badge incoming">Current</span>
-          </div>
-
-          <h3>Tran Systems Advisory</h3>
-          <h4>Founder & Web Consultant</h4>
-
-          <p>
-            Founded an independent web consulting initiative
-            focused on helping clients build a stronger
-            digital presence through responsive websites,
-            personalized design, and practical technology solutions.
-          </p>
-
-          <div class="tags">
-            <span>Entrepreneurship</span>
-            <span>Web Development</span>
-            <span>Client Consulting</span>
-            <span>Digital Strategy</span>
-          </div>
-
-          <button class="text-btn" data-modal="tsa">
-            Explore experience ↗
+          <button class="detail-button" data-detail="rsm">
+            View experience <span>↗</span>
           </button>
 
         </div>
@@ -384,36 +490,42 @@
 
       <!-- ENDRESS+HAUSER -->
 
-      <article class="experience-card card">
+      <article class="panel experience-card">
 
-        <div class="company-logo eh">E+H</div>
+        <div class="company-mark eh">E+H</div>
 
         <div class="experience-content">
 
-          <div class="experience-top">
-            <span class="eyebrow">SUMMER 2025 · HOUSTON, TX</span>
-            <span class="badge">Completed</span>
+          <div class="experience-meta">
+            <span class="mono">MAY 2025 — AUG 2025</span>
+            <span class="neutral-label">Internship</span>
           </div>
 
           <h3>Endress+Hauser</h3>
           <h4>Business Systems Analyst Intern</h4>
+          <p class="location">Houston, Texas</p>
 
           <p>
-            Supported enterprise systems and operational
-            improvement initiatives within the Gas Measurement
-            division, working with SAP workflows, external
-            vendors, and business intelligence tools.
+            Supported SAP-integrated automation, analyzed operational
+            data, and developed business intelligence dashboards
+            to improve fulfillment and reporting processes.
           </p>
 
+          <div class="experience-highlights">
+            <div><strong>120K+</strong><span>SAP records</span></div>
+            <div><strong>75%</strong><span>Less manual processing</span></div>
+            <div><strong>40%</strong><span>Less reporting time</span></div>
+          </div>
+
           <div class="tags">
-            <span>SAP S/4HANA</span>
+            <span>SAP ERP</span>
             <span>Power BI</span>
             <span>Excel VBA</span>
             <span>Process Automation</span>
           </div>
 
-          <button class="text-btn" data-modal="eh">
-            Explore experience ↗
+          <button class="detail-button" data-detail="eh">
+            View experience <span>↗</span>
           </button>
 
         </div>
@@ -422,34 +534,35 @@
 
       <!-- CUBIO -->
 
-      <article class="experience-card card">
+      <article class="panel experience-card">
 
-        <div class="company-logo cubio">C</div>
+        <div class="company-mark cubio">C</div>
 
         <div class="experience-content">
 
-          <div class="experience-top">
-            <span class="eyebrow">SEP – NOV 2024</span>
-            <span class="badge">Completed</span>
+          <div class="experience-meta">
+            <span class="mono">SEP 2024 — NOV 2024</span>
+            <span class="neutral-label">Internship</span>
           </div>
 
           <h3>CUBIO Innovation Hub</h3>
-          <h4>Business Strategy Analyst</h4>
+          <h4>Business Strategy Analyst Intern</h4>
+          <p class="location">Houston, Texas</p>
 
           <p>
-            Collaborated with an eight-person team to conduct
-            business research, evaluate strategic opportunities,
-            and present actionable recommendations to leadership.
+            Conducted market and operational analysis across 30+
+            companies, developed business cases, and presented
+            data-driven strategic recommendations to stakeholders.
           </p>
 
           <div class="tags">
-            <span>Business Strategy</span>
             <span>Market Research</span>
-            <span>Executive Presentations</span>
+            <span>Business Strategy</span>
+            <span>Competitive Analysis</span>
           </div>
 
-          <button class="text-btn" data-modal="cubio">
-            Explore experience ↗
+          <button class="detail-button" data-detail="cubio">
+            View experience <span>↗</span>
           </button>
 
         </div>
@@ -460,179 +573,318 @@
 
   </section>
 
-  <!-- PROJECTS -->
+  <!-- SELECTED WORK -->
 
-  <section id="projects" class="section reveal">
+  <section id="work" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">04 / SELECTED WORK</p>
-      <h2>Ideas into <span class="gradient">impact.</span></h2>
-      <p>Explore my projects by area of expertise.</p>
+      <div>
+        <p class="eyebrow"><span>04</span> / SELECTED WORK</p>
+        <h2>From ideas to execution<span class="accent">.</span></h2>
+      </div>
+      <p>A closer look at professional initiatives, independent work, and academic projects.</p>
     </div>
 
-    <div class="filters" aria-label="Filter projects">
-      <button class="filter active" data-filter="all" aria-pressed="true">All projects</button>
-      <button class="filter" data-filter="systems" aria-pressed="false">Systems</button>
-      <button class="filter" data-filter="analytics" aria-pressed="false">Analytics</button>
-      <button class="filter" data-filter="risk" aria-pressed="false">Risk & Controls</button>
-      <button class="filter" data-filter="strategy" aria-pressed="false">Strategy</button>
-      <button class="filter" data-filter="web" aria-pressed="false">Web Development</button>
+    <div class="filter-bar" aria-label="Filter selected work">
+
+      <button class="filter-button active" data-filter="all" aria-pressed="true">All work</button>
+      <button class="filter-button" data-filter="systems" aria-pressed="false">Enterprise systems</button>
+      <button class="filter-button" data-filter="analytics" aria-pressed="false">Analytics</button>
+      <button class="filter-button" data-filter="risk" aria-pressed="false">Risk & AI</button>
+      <button class="filter-button" data-filter="digital" aria-pressed="false">Digital consulting</button>
+      <button class="filter-button" data-filter="strategy" aria-pressed="false">Strategy</button>
+
+      <span id="projectCount" class="result-count" aria-live="polite">6 projects</span>
+
     </div>
 
-    <div class="project-grid">
+    <div class="work-grid">
 
-      <article class="project-card card" data-category="systems">
+      <!-- SAP PROJECT -->
 
-        <div class="project-visual visual-purple">
-          <span class="visual-symbol">⌘</span>
-          <span class="visual-label">ERP & AUTOMATION</span>
+      <article class="panel work-card" data-category="systems">
+
+        <div class="work-visual visual-indigo">
+
+          <div class="visual-top">
+            <span>ENTERPRISE SYSTEMS</span>
+            <span>01</span>
+          </div>
+
+          <div class="workflow-diagram" aria-hidden="true">
+            <div class="diagram-node">Scan</div>
+            <span>→</span>
+            <div class="diagram-node active-node">SAP</div>
+            <span>→</span>
+            <div class="diagram-node">Fulfill</div>
+          </div>
+
+          <div class="visual-bottom">WORKFLOW AUTOMATION</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">ENDRESS+HAUSER</p>
+        <div class="work-body">
+
+          <div class="work-type">Professional initiative</div>
           <h3>SAP Barcode Integration</h3>
+          <p class="work-company">Endress+Hauser</p>
+
           <p>
-            Improving fulfillment workflows through barcode
-            scanning and enterprise systems integration.
+            Supported barcode-enabled fulfillment workflows
+            connected to SAP to reduce manual processing.
           </p>
-          <div class="project-impact">75% less manual data entry</div>
-          <button class="text-btn" data-modal="barcode">View case study ↗</button>
+
+          <div class="work-result">75% reduction in manual processing time</div>
+
+          <button class="detail-button" data-detail="barcode">
+            View project details <span>↗</span>
+          </button>
+
         </div>
 
       </article>
 
-      <article class="project-card card" data-category="analytics">
+      <!-- ANALYTICS PROJECT -->
 
-        <div class="project-visual visual-green">
-          <span class="visual-symbol">▥</span>
-          <span class="visual-label">BUSINESS INTELLIGENCE</span>
+      <article class="panel work-card" data-category="analytics">
+
+        <div class="work-visual visual-teal">
+
+          <div class="visual-top">
+            <span>BUSINESS INTELLIGENCE</span>
+            <span>02</span>
+          </div>
+
+          <div class="dashboard-preview" aria-hidden="true">
+
+            <div class="dashboard-number">
+              <small>Records analyzed</small>
+              <strong>120K+</strong>
+            </div>
+
+            <div class="chart-bars">
+              <i style="--h:32%"></i>
+              <i style="--h:55%"></i>
+              <i style="--h:43%"></i>
+              <i style="--h:72%"></i>
+              <i style="--h:61%"></i>
+              <i style="--h:92%"></i>
+              <i style="--h:78%"></i>
+            </div>
+
+          </div>
+
+          <div class="visual-bottom">DATA → INSIGHTS → ACTION</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">ENDRESS+HAUSER</p>
-          <h3>Expedited Order Analytics</h3>
+        <div class="work-body">
+
+          <div class="work-type">Professional initiative</div>
+          <h3>Operational Analytics & Reporting</h3>
+          <p class="work-company">Endress+Hauser</p>
+
           <p>
-            Turning operational data into actionable insights
-            using automated reporting and dashboards.
+            Analyzed SAP records and automated reporting
+            using Power BI and Excel to improve KPI visibility.
           </p>
-          <div class="project-impact">120,000+ records analyzed</div>
-          <button class="text-btn" data-modal="expedited">View case study ↗</button>
+
+          <div class="work-result">40% reduction in reporting time</div>
+
+          <button class="detail-button" data-detail="analytics">
+            View project details <span>↗</span>
+          </button>
+
         </div>
 
       </article>
 
-      <article class="project-card card" data-category="risk">
+      <!-- RSM AI PROJECT -->
 
-        <div class="project-visual visual-blue">
-          <span class="visual-symbol">◇</span>
-          <span class="visual-label">TECHNOLOGY RISK</span>
+      <article class="panel work-card" data-category="risk">
+
+        <div class="work-visual visual-blue">
+
+          <div class="visual-top">
+            <span>AI & AUTOMATION</span>
+            <span>03</span>
+          </div>
+
+          <div class="code-preview" aria-hidden="true">
+            <div><span class="code-purple">input</span> = raw_data</div>
+            <div><span class="code-purple">rows</span> = 1200</div>
+            <div><span class="code-green">transform</span>(input)</div>
+            <div class="code-comment">// Hours → Minutes</div>
+          </div>
+
+          <div class="visual-bottom">PROCESS OPTIMIZATION</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">RSM US LLP</p>
-          <h3>Enterprise IT Controls</h3>
+        <div class="work-body">
+
+          <div class="work-type">Professional initiative</div>
+          <h3>AI-Driven Data Transformation</h3>
+          <p class="work-company">RSM US LLP</p>
+
           <p>
-            Supporting technology risk assessments and
-            controls testing across enterprise applications.
+            Developed and presented automation recommendations
+            through a practical data transformation demonstration.
           </p>
-          <div class="project-impact">30+ engagement deliverables</div>
-          <button class="text-btn" data-modal="rsm">View case study ↗</button>
+
+          <div class="work-result">1,200-row transformation demonstrated</div>
+
+          <button class="detail-button" data-detail="automation">
+            View project details <span>↗</span>
+          </button>
+
         </div>
 
       </article>
 
-      <article class="project-card card" data-category="strategy">
+      <!-- TRAN SYSTEMS ADVISORY -->
 
-        <div class="project-visual visual-orange">
-          <span class="visual-symbol">✳</span>
-          <span class="visual-label">AI & BUSINESS STRATEGY</span>
+      <article class="panel work-card" data-category="digital">
+
+        <div class="work-visual visual-violet">
+
+          <div class="visual-top">
+            <span>DIGITAL CONSULTING</span>
+            <span>04</span>
+          </div>
+
+          <div class="browser-preview" aria-hidden="true">
+
+            <div class="browser-top">
+              <i></i><i></i><i></i>
+              <span>portfolio.website</span>
+            </div>
+
+            <div class="browser-content">
+              <div class="browser-text">
+                <i></i><i></i><i></i>
+                <span></span>
+              </div>
+              <div class="browser-image">✦</div>
+            </div>
+
+          </div>
+
+          <div class="visual-bottom">DESIGN · DEVELOPMENT · DELIVERY</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">ABSA META CASE COMPETITION</p>
-          <h3>AI Content Moderation Strategy</h3>
+        <div class="work-body">
+
+          <div class="work-type">Independent business</div>
+          <h3>Tran Systems Advisory</h3>
+          <p class="work-company">Founder & Digital Portfolio Consultant</p>
+
           <p>
-            Designing an AI-enabled operating model with
-            human-in-the-loop validation and scalable workflows.
+            Founded a digital consulting business delivering
+            customized websites and portfolio solutions.
           </p>
-          <div class="project-impact">30% projected efficiency improvement</div>
-          <button class="text-btn" data-modal="meta">View case study ↗</button>
+
+          <div class="work-result">4+ websites · $500+ in engagements</div>
+
+          <button class="detail-button" data-detail="tsa">
+            Explore business <span>↗</span>
+          </button>
+
         </div>
 
       </article>
 
-      <article class="project-card card" data-category="web">
+      <!-- META -->
 
-        <div class="project-visual visual-purple">
-          <span class="visual-symbol">&lt;/&gt;</span>
-          <span class="visual-label">DIGITAL DEVELOPMENT</span>
+      <article class="panel work-card" data-category="strategy">
+
+        <div class="work-visual visual-amber">
+
+          <div class="visual-top">
+            <span>AI STRATEGY</span>
+            <span>05</span>
+          </div>
+
+          <div class="ai-diagram" aria-hidden="true">
+            <div class="ai-core">AI</div>
+            <span>↔</span>
+            <div class="ai-human">Human<br>review</div>
+          </div>
+
+          <div class="visual-bottom">HUMAN-IN-THE-LOOP</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">TRAN SYSTEMS ADVISORY</p>
-          <h3>Client Website Development</h3>
+        <div class="work-body">
+
+          <div class="work-type">Academic case competition</div>
+          <h3>Meta AI Strategy & Process Optimization</h3>
+          <p class="work-company">ABSA Case Competition</p>
+
           <p>
-            Building personalized, responsive websites
-            that help clients establish their digital presence.
+            Developed AI-driven recommendations for content
+            moderation workflows and operational bottlenecks.
           </p>
-          <div class="project-impact">4+ client websites</div>
-          <button class="text-btn" data-modal="tsa">View case study ↗</button>
+
+          <div class="work-result">20% projected reduction in review backlog</div>
+
+          <button class="detail-button" data-detail="meta">
+            Read case study <span>↗</span>
+          </button>
+
         </div>
 
       </article>
 
-      <article class="project-card card" data-category="strategy">
+      <!-- PORTFOLIO -->
 
-        <div class="project-visual visual-green">
-          <span class="visual-symbol">◎</span>
-          <span class="visual-label">STRATEGIC CONSULTING</span>
+      <article class="panel work-card" data-category="digital">
+
+        <div class="work-visual visual-slate">
+
+          <div class="visual-top">
+            <span>WEB DEVELOPMENT</span>
+            <span>06</span>
+          </div>
+
+          <div class="portfolio-preview" aria-hidden="true">
+            <span>BT.</span>
+            <strong>Business.<br>Technology.</strong>
+            <div class="preview-lines"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="visual-bottom">HTML · CSS · JAVASCRIPT</div>
+
         </div>
 
-        <div class="project-body">
-          <p class="eyebrow">CUBIO INNOVATION HUB</p>
-          <h3>Business Growth Strategy</h3>
+        <div class="work-body">
+
+          <div class="work-type">Personal project</div>
+          <h3>Professional Portfolio Website</h3>
+          <p class="work-company">Independent Development</p>
+
           <p>
-            Evaluating business opportunities and translating
-            research into executive-facing recommendations.
+            A responsive personal portfolio built with
+            HTML, CSS, JavaScript, and GitHub Pages.
           </p>
-          <div class="project-impact">3 strategic recommendations</div>
-          <button class="text-btn" data-modal="cubio">View case study ↗</button>
+
+          <div class="work-result">Responsive · Interactive · Accessible design</div>
+
+          <a class="detail-button" href="https://github.com/brandonptran/brandonptran.github.io" target="_blank" rel="noopener">
+            View source code <span>↗</span>
+          </a>
+
         </div>
 
       </article>
 
     </div>
 
-  </section>
-
-  <!-- GALLERY -->
-
-  <section class="section reveal">
-
-    <div class="section-heading">
-      <p class="eyebrow">05 / BEHIND THE SCENES</p>
-      <h2>The people and <span class="gradient">experiences.</span></h2>
-    </div>
-
-    <div class="grid2">
-
-      <figure class="photo-card card">
-        <img src="eh-team.jpg" alt="Endress+Hauser internship team" loading="lazy">
-        <figcaption>
-          <strong>Endress+Hauser</strong>
-          <span>Summer 2025 · Gas Measurement Division</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card card">
-        <img src="katherine-client.jpeg" alt="Tran Systems Advisory client project" loading="lazy">
-        <figcaption>
-          <strong>Tran Systems Advisory</strong>
-          <span>Client collaboration and website development</span>
-        </figcaption>
-      </figure>
-
-    </div>
+    <p class="work-disclaimer">
+      Project illustrations are conceptual representations. Confidential
+      client information and internal company materials are not displayed.
+    </p>
 
   </section>
 
@@ -641,64 +893,117 @@
   <section id="skills" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">06 / TOOLKIT</p>
-      <h2>What I bring <span class="gradient">to the table.</span></h2>
+      <div>
+        <p class="eyebrow"><span>05</span> / TECHNICAL TOOLKIT</p>
+        <h2>Built on a versatile skill set<span class="accent">.</span></h2>
+      </div>
+      <p>Tools, technologies, and capabilities I've developed through experience.</p>
     </div>
 
-    <div class="grid3">
+    <div class="skill-controls">
 
-      <article class="card skill-card">
-        <span class="card-icon">⌘</span>
-        <h3>Technology & Analytics</h3>
+      <div class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input id="skillSearch" type="search" placeholder="Search skills, tools, or technologies..." aria-label="Search skills">
+        <button id="clearSkillSearch" aria-label="Clear search" hidden>✕</button>
+      </div>
 
-        <div class="tags">
-          <span>SAP S/4HANA</span>
-          <span>Power BI</span>
-          <span>DAX</span>
-          <span>Microsoft Excel</span>
-          <span>VBA</span>
-          <span>SQL</span>
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Java</span>
-          <span>GitHub</span>
+      <span id="skillCount" class="result-count" aria-live="polite"></span>
+
+    </div>
+
+    <div class="skills-grid">
+
+      <article class="panel skill-category">
+
+        <div class="skill-category-header">
+          <span class="section-icon">⌘</span>
+          <div>
+            <h3>Technical & Enterprise</h3>
+            <p>Systems, development, and automation</p>
+          </div>
         </div>
+
+        <div class="skill-items">
+
+          <div class="skill-item"><span class="skill-mark sap">SAP</span><span>SAP ERP / S/4HANA</span></div>
+          <div class="skill-item"><span class="skill-mark powerbi">BI</span><span>Power BI</span></div>
+          <div class="skill-item"><span class="skill-mark excel">X</span><span>Microsoft Excel</span></div>
+          <div class="skill-item"><span class="skill-mark excel">VB</span><span>Excel VBA</span></div>
+          <div class="skill-item"><span class="skill-mark database">SQL</span><span>SQL · Foundational</span></div>
+          <div class="skill-item"><span class="skill-mark workday">W</span><span>Workday</span></div>
+          <div class="skill-item"><span class="skill-mark html">H</span><span>HTML</span></div>
+          <div class="skill-item"><span class="skill-mark css">C</span><span>CSS</span></div>
+          <div class="skill-item"><span class="skill-mark javascript">JS</span><span>JavaScript</span></div>
+          <div class="skill-item"><span class="skill-mark java">J</span><span>Java · Foundational</span></div>
+          <div class="skill-item"><span class="skill-mark git">Git</span><span>Git / GitHub</span></div>
+          <div class="skill-item"><span class="skill-mark ai">AI</span><span>AI Automation</span></div>
+
+        </div>
+
       </article>
 
-      <article class="card skill-card">
-        <span class="card-icon">◇</span>
-        <h3>Risk & Enterprise Systems</h3>
+      <article class="panel skill-category">
 
-        <div class="tags">
-          <span>ITGC Testing</span>
-          <span>SOX 404</span>
-          <span>Access Reviews</span>
-          <span>User Provisioning</span>
-          <span>Change Management</span>
-          <span>Job Monitoring</span>
-          <span>Active Directory</span>
-          <span>Workday</span>
-          <span>Control Documentation</span>
+        <div class="skill-category-header">
+          <span class="section-icon">▥</span>
+          <div>
+            <h3>Analytics & Automation</h3>
+            <p>Turning information into insights</p>
+          </div>
         </div>
+
+        <div class="skill-items">
+
+          <div class="skill-item"><span class="skill-mark generic">01</span><span>Data Analysis</span></div>
+          <div class="skill-item"><span class="skill-mark generic">02</span><span>Data Visualization</span></div>
+          <div class="skill-item"><span class="skill-mark generic">03</span><span>KPI Reporting</span></div>
+          <div class="skill-item"><span class="skill-mark generic">04</span><span>Process Automation</span></div>
+          <div class="skill-item"><span class="skill-mark generic">05</span><span>Root-Cause Analysis</span></div>
+          <div class="skill-item"><span class="skill-mark generic">06</span><span>Data Transformation</span></div>
+          <div class="skill-item"><span class="skill-mark generic">07</span><span>Dashboard Development</span></div>
+          <div class="skill-item"><span class="skill-mark generic">08</span><span>PivotTables</span></div>
+          <div class="skill-item"><span class="skill-mark generic">09</span><span>DAX</span></div>
+          <div class="skill-item"><span class="skill-mark generic">10</span><span>Business Intelligence</span></div>
+
+        </div>
+
       </article>
 
-      <article class="card skill-card">
-        <span class="card-icon">✦</span>
-        <h3>Consulting & Strategy</h3>
+      <article class="panel skill-category">
 
-        <div class="tags">
-          <span>Process Improvement</span>
-          <span>Stakeholder Management</span>
-          <span>Business Analysis</span>
-          <span>Project Management</span>
-          <span>Market Research</span>
-          <span>Digital Marketing</span>
-          <span>Data Storytelling</span>
-          <span>Executive Presentations</span>
+        <div class="skill-category-header">
+          <span class="section-icon">◇</span>
+          <div>
+            <h3>Business & Consulting</h3>
+            <p>Strategy, controls, and improvement</p>
+          </div>
         </div>
+
+        <div class="skill-items">
+
+          <div class="skill-item"><span class="skill-mark generic">01</span><span>Risk Assessment</span></div>
+          <div class="skill-item"><span class="skill-mark generic">02</span><span>Compliance</span></div>
+          <div class="skill-item"><span class="skill-mark generic">03</span><span>Internal Controls</span></div>
+          <div class="skill-item"><span class="skill-mark generic">04</span><span>IT General Controls</span></div>
+          <div class="skill-item"><span class="skill-mark generic">05</span><span>SOX 404</span></div>
+          <div class="skill-item"><span class="skill-mark generic">06</span><span>Process Improvement</span></div>
+          <div class="skill-item"><span class="skill-mark generic">07</span><span>Business Analysis</span></div>
+          <div class="skill-item"><span class="skill-mark generic">08</span><span>Stakeholder Management</span></div>
+          <div class="skill-item"><span class="skill-mark generic">09</span><span>Project Management</span></div>
+          <div class="skill-item"><span class="skill-mark generic">10</span><span>Market Research</span></div>
+          <div class="skill-item"><span class="skill-mark generic">11</span><span>Digital Strategy</span></div>
+
+        </div>
+
       </article>
 
+    </div>
+
+    <div id="noSkills" class="panel empty-state" hidden>
+      <h3>No matching skills</h3>
+      <p>Try searching for another tool or capability.</p>
+      <button id="resetSkills" class="button button-secondary">Clear search</button>
     </div>
 
   </section>
@@ -708,121 +1013,154 @@
   <section id="education" class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">07 / EDUCATION & LEADERSHIP</p>
-      <h2>Always <span class="gradient">learning.</span></h2>
+      <div>
+        <p class="eyebrow"><span>06</span> / EDUCATION & LEADERSHIP</p>
+        <h2>Growth beyond the workplace<span class="accent">.</span></h2>
+      </div>
     </div>
 
-    <article class="card education-card">
+    <article class="panel education-card">
 
-      <div class="company-logo uh">UH</div>
+      <div class="university-mark">UH</div>
 
-      <div>
-        <p class="eyebrow">C. T. BAUER COLLEGE OF BUSINESS</p>
+      <div class="education-content">
+
+        <p class="mono">C. T. BAUER COLLEGE OF BUSINESS</p>
         <h3>University of Houston</h3>
         <h4>Bachelor of Business Administration</h4>
 
-        <p>
-          Double Major in Management Information Systems
-          and Marketing
-        </p>
+        <p>Double Major in Management Information Systems & Marketing</p>
 
         <div class="tags">
-          <span>3.976 GPA</span>
-          <span>First-Generation College Student</span>
-          <span>Bauer College of Business</span>
+          <span>Dean's List · Fall 2023 – Present</span>
+          <span>First-Generation Scholar</span>
         </div>
+
+      </div>
+
+      <div class="gpa-card">
+        <span class="mono">CUMULATIVE GPA</span>
+        <strong>3.98<span>/4.0</span></strong>
+        <span class="muted">Academic performance</span>
       </div>
 
     </article>
 
-    <div class="grid2 leadership-grid">
+    <div class="leadership-grid">
 
-      <article class="card">
-        <p class="eyebrow">FALL 2026</p>
-        <h3>ABSA Peer Mentor</h3>
+      <article class="panel leadership-card">
 
-        <p>
-          Supporting students through professional
-          development, résumé guidance, internship
-          preparation, and navigating college life.
-        </p>
-
-        <div class="tags">
-          <span>Mentorship</span>
-          <span>Leadership</span>
-          <span>Career Development</span>
+        <div class="leadership-top">
+          <span class="section-icon">◎</span>
+          <span class="mono">AUG 2026 — PRESENT</span>
         </div>
-      </article>
 
-      <article class="card">
-        <p class="eyebrow">FALL 2025</p>
-        <h3>ABSA Meta Case Competition</h3>
+        <h3>Asian Business Student Association</h3>
+        <h4>Professional Development Mentor</h4>
 
         <p>
-          Collaborated on a business planning case focused
-          on AI-enabled content moderation, operational
-          efficiency, and scalable implementation.
+          Supporting students through résumé coaching, internship
+          preparation, and personalized recruiting strategies.
         </p>
 
-        <button class="text-btn" data-modal="meta">
-          Explore project ↗
+        <div class="mentor-metrics">
+          <div><strong>18</strong><span>Students mentored</span></div>
+          <div><strong>10+</strong><span>Coaching sessions</span></div>
+          <div><strong>20%</strong><span>Secured internships</span></div>
+        </div>
+
+        <button class="detail-button" data-detail="mentor">
+          View leadership experience <span>↗</span>
         </button>
+
       </article>
 
-      <article class="card">
-        <p class="eyebrow">STUDENT INVOLVEMENT</p>
-        <h3>MIS Student Organization</h3>
+      <article class="panel leadership-card">
 
-        <p>
-          Exploring professional development opportunities
-          and building connections within the technology
-          and business systems community.
-        </p>
-      </article>
+        <div class="leadership-top">
+          <span class="section-icon">✦</span>
+          <span class="mono">PROFESSIONAL DEVELOPMENT</span>
+        </div>
 
-      <article class="card">
-        <p class="eyebrow">2023 – 2024</p>
-        <h3>Challenger First-Gen Scholar</h3>
+        <h3>Learning & Development</h3>
 
-        <p>
-          Participated in a community supporting
-          first-generation college students through
-          academic and professional development.
-        </p>
+        <div class="credential">
+          <span class="credential-icon">✓</span>
+          <div>
+            <strong>Azure AI Essentials Professional Certificate</strong>
+            <p>Artificial intelligence fundamentals</p>
+          </div>
+        </div>
+
+        <div class="credential">
+          <span class="credential-icon">✓</span>
+          <div>
+            <strong>Career Essentials in Software Development</strong>
+            <p>Microsoft</p>
+          </div>
+        </div>
+
+        <div class="credential">
+          <span class="credential-icon">↗</span>
+          <div>
+            <strong>CISA Candidate</strong>
+            <p>Professional certification in progress</p>
+          </div>
+        </div>
+
       </article>
 
     </div>
 
   </section>
 
-  <!-- CERTIFICATIONS -->
+  <!-- PHOTO GALLERY -->
 
   <section class="section reveal">
 
     <div class="section-heading">
-      <p class="eyebrow">08 / PROFESSIONAL DEVELOPMENT</p>
-      <h2>Beyond the <span class="gradient">classroom.</span></h2>
+      <div>
+        <p class="eyebrow"><span>07</span> / BEHIND THE SCENES</p>
+        <h2>The people behind the work<span class="accent">.</span></h2>
+      </div>
+      <p>A few moments from my professional journey.</p>
     </div>
 
-    <div class="grid3">
+    <div class="gallery-grid">
 
-      <article class="card certification">
-        <span class="card-icon">✦</span>
-        <h3>Azure AI Essentials Professional Certificate</h3>
-        <p>Artificial intelligence and cloud fundamentals.</p>
-      </article>
+      <figure class="panel gallery-card">
 
-      <article class="card certification">
-        <span class="card-icon">⌘</span>
-        <h3>Career Essentials in Software Development</h3>
-        <p>Microsoft · Software development fundamentals.</p>
-      </article>
+        <button class="gallery-image" data-image="eh-team.jpg" data-caption="Endress+Hauser — Summer 2025" aria-label="Enlarge Endress+Hauser team photo">
+          <img src="eh-team.jpg" alt="Endress+Hauser internship team" loading="lazy">
+          <span class="image-expand">↗</span>
+        </button>
 
-      <article class="card certification">
-        <span class="card-icon">◇</span>
-        <h3>CISA Candidate</h3>
-        <p>Working toward Certified Information Systems Auditor certification.</p>
-      </article>
+        <figcaption>
+          <div>
+            <h3>Endress+Hauser</h3>
+            <p>Gas Measurement Division · Summer 2025</p>
+          </div>
+          <span class="mono">01</span>
+        </figcaption>
+
+      </figure>
+
+      <figure class="panel gallery-card">
+
+        <button class="gallery-image" data-image="katherine-client.jpeg" data-caption="Tran Systems Advisory — Client collaboration" aria-label="Enlarge client collaboration photo">
+          <img src="katherine-client.jpeg" alt="Tran Systems Advisory client collaboration" loading="lazy">
+          <span class="image-expand">↗</span>
+        </button>
+
+        <figcaption>
+          <div>
+            <h3>Tran Systems Advisory</h3>
+            <p>Client collaboration & digital consulting</p>
+          </div>
+          <span class="mono">02</span>
+        </figcaption>
+
+      </figure>
 
     </div>
 
@@ -832,70 +1170,165 @@
 
   <section id="contact" class="section reveal">
 
-    <div class="contact-card card">
+    <div class="panel contact-panel">
 
-      <p class="eyebrow">09 / LET'S CONNECT</p>
+      <div class="contact-decoration" aria-hidden="true"></div>
 
-      <h2>Good things start with<br>
-        <span class="gradient">a conversation.</span>
-      </h2>
+      <div class="contact-content">
 
-      <p>
-        Whether it's about technology, consulting,
-        a potential project, or just getting to know
-        each other, I'm always happy to connect.
-      </p>
+        <p class="eyebrow"><span>08</span> / GET IN TOUCH</p>
 
-      <div class="actions centered">
-        <a class="primary" href="mailto:BrandoonTran6006@gmail.com">Send me an email ↗</a>
-        <button class="secondary" id="copyEmail">Copy email</button>
-        <a class="secondary" href="resume.pdf" download>Download résumé ↓</a>
-        <a class="secondary" href="https://github.com/Brandontran6006" target="_blank" rel="noopener">GitHub ↗</a>
+        <h2>Good things start with<br><span class="gradient-text">a conversation.</span></h2>
+
+        <p>
+          Whether it's about technology, consulting, a potential
+          collaboration, or simply getting to know each other,
+          I'm always happy to connect.
+        </p>
+
+        <div class="email-box">
+
+          <span>Brandonptran27@gmail.com</span>
+
+          <button id="copyEmail" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="12" rx="2"/>
+              <path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>
+            </svg>
+            Copy
+          </button>
+
+        </div>
+
+        <div class="button-group contact-buttons">
+
+          <a class="button button-primary" href="mailto:Brandonptran27@gmail.com">
+            Send an email ↗
+          </a>
+
+          <a class="button button-secondary" href="https://www.linkedin.com/in/btran123/" target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+
+          <a class="button button-secondary" href="https://github.com/brandonptran" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+
+          <a class="button button-secondary" href="resume.pdf" download="Brandon-Tran-Resume.pdf">
+            Download résumé ↓
+          </a>
+
+        </div>
+
       </div>
 
     </div>
 
   </section>
 
+  <!-- FOOTER -->
+
   <footer class="footer">
 
-    <div>
-      <strong>Brandon Tran</strong>
-      <p>Designed and built by me.</p>
+    <div class="footer-brand">
+      <span class="brand-mark">BT<span>.</span></span>
+      <div>
+        <strong>Brandon Tran</strong>
+        <p>Business. Technology. Continuous growth.</p>
+      </div>
     </div>
 
-    <div>
-      © <span id="year"></span> Brandon Tran
+    <div class="footer-center">
+      <span class="status-dot"></span>
+      Built with HTML, CSS & JavaScript
+    </div>
+
+    <div class="footer-right">
+      © <span id="year">2026</span> Brandon Tran
+      <a href="#home">Back to top ↑</a>
     </div>
 
   </footer>
 
 </main>
 
-<!-- CASE STUDY POPUP -->
+<!-- EXPERIENCE / PROJECT DETAIL DIALOG -->
 
-<dialog id="modal" class="modal">
+<dialog id="detailDialog" class="dialog detail-dialog" aria-labelledby="detailTitle">
 
-  <div class="modal-header">
+  <div class="dialog-header">
 
     <div>
-      <p class="eyebrow">EXPERIENCE / CASE STUDY</p>
-      <h2 id="modalTitle"></h2>
+      <p id="detailType" class="eyebrow">DETAILS</p>
+      <h2 id="detailTitle"></h2>
+      <p id="detailSubtitle" class="muted"></p>
     </div>
 
-    <button class="icon-btn" id="closeModal" aria-label="Close popup">✕</button>
+    <button class="icon-button" data-close="detailDialog" aria-label="Close details">✕</button>
 
   </div>
 
-  <div id="modalBody" class="modal-body"></div>
+  <div id="detailBody" class="dialog-body"></div>
 
-  <div class="modal-footer">
-    <button class="secondary" id="closeModalBottom">Close case study</button>
+  <div class="dialog-footer">
+    <button class="button button-secondary" data-close="detailDialog">Close</button>
   </div>
 
 </dialog>
 
-<button id="backTop" class="back-top" aria-label="Back to top">↑</button>
+<!-- QUICK COMMAND MENU -->
+
+<dialog id="commandDialog" class="dialog command-dialog" aria-label="Quick navigation">
+
+  <div class="command-search">
+    <span aria-hidden="true">⌕</span>
+    <input id="commandSearch" type="search" placeholder="Where would you like to go?" aria-label="Search navigation commands">
+    <button class="key-button" data-close="commandDialog">Esc</button>
+  </div>
+
+  <p class="command-label">QUICK NAVIGATION</p>
+
+  <div id="commandResults" class="command-results">
+
+    <button data-command="home"><span>⌂</span> Home <small>↵</small></button>
+    <button data-command="about"><span>◎</span> About me <small>↵</small></button>
+    <button data-command="experience"><span>◇</span> Professional experience <small>↵</small></button>
+    <button data-command="work"><span>▥</span> Selected work <small>↵</small></button>
+    <button data-command="skills"><span>⌘</span> Technical skills <small>↵</small></button>
+    <button data-command="education"><span>✦</span> Education & leadership <small>↵</small></button>
+    <button data-command="contact"><span>✉</span> Contact <small>↵</small></button>
+    <button data-command="resume"><span>↓</span> View résumé <small>↗</small></button>
+    <button data-command="linkedin"><span>in</span> LinkedIn profile <small>↗</small></button>
+    <button data-command="github"><span>⌘</span> GitHub profile <small>↗</small></button>
+    <button data-command="email"><span>✉</span> Copy email address <small>↵</small></button>
+    <button data-command="theme"><span>☀</span> Switch color theme <small>↵</small></button>
+
+  </div>
+
+  <p id="noCommands" class="command-empty" hidden>No matching commands.</p>
+
+  <div class="command-footer">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+    <span><kbd>Enter</kbd> Select</span>
+    <span><kbd>Esc</kbd> Close</span>
+  </div>
+
+</dialog>
+
+<!-- PHOTO LIGHTBOX -->
+
+<dialog id="imageDialog" class="dialog image-dialog" aria-label="Enlarged photograph">
+
+  <div class="image-dialog-top">
+    <p id="imageCaption"></p>
+    <button class="icon-button" data-close="imageDialog" aria-label="Close photograph">✕</button>
+  </div>
+
+  <img id="largeImage" alt="Enlarged professional photograph">
+
+</dialog>
+
+<button id="backTop" class="back-top" aria-label="Back to top" hidden>↑</button>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
