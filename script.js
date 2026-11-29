@@ -1,123 +1,193 @@
-/* =========================================
-   BRANDON TRAN — PORTFOLIO INTERACTIONS
-   ========================================= */
 
-document.documentElement.classList.add("js");
+/* ==========================================
+   BRANDON TRAN — PORTFOLIO APPLICATION
+   ========================================== */
 
-/* FOOTER YEAR */
+"use strict";
 
-const year = document.getElementById("year");
+const CONFIG = Object.freeze({
+  email: "Brandonptran27@gmail.com",
+  github: "https://github.com/brandonptran",
+  linkedin: "https://www.linkedin.com/in/btran123/",
+  website: "https://brandonptran.github.io/",
+  resume: "resume.pdf",
+  themeKey: "brandon-portfolio-theme"
+});
+
+const $ = (selector, parent = document) =>
+  parent.querySelector(selector);
+
+const $$ = (selector, parent = document) =>
+  Array.from(parent.querySelectorAll(selector));
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+const year = $("#year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-/* MOBILE NAVIGATION */
+/* ==========================================
+   THEME MANAGEMENT
+   ========================================== */
 
-const burger = document.getElementById("burger");
-const mobileMenu = document.getElementById("mobileMenu");
+const themeButton = $("#themeButton");
 
-function closeMenu() {
-  mobileMenu?.classList.remove("open");
-  burger?.setAttribute("aria-expanded", "false");
-
-  if (burger) {
-    burger.textContent = "☰";
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(CONFIG.themeKey) || "dark";
+  } catch {
+    return "dark";
   }
-}
-
-burger?.addEventListener("click", () => {
-
-  const isOpen = mobileMenu.classList.toggle("open");
-
-  burger.setAttribute("aria-expanded", String(isOpen));
-  burger.textContent = isOpen ? "✕" : "☰";
-
-});
-
-mobileMenu?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeMenu);
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 1050) {
-    closeMenu();
-  }
-});
-
-/* LIGHT / DARK MODE */
-
-const themeButton = document.getElementById("theme");
-
-let savedTheme = "dark";
-
-try {
-  savedTheme = localStorage.getItem("portfolio-theme") || "dark";
-} catch (error) {
-  savedTheme = "dark";
 }
 
 function applyTheme(theme) {
 
-  const selectedTheme = theme === "light" ? "light" : "dark";
+  const selected = theme === "light" ? "light" : "dark";
 
-  document.documentElement.setAttribute(
-    "data-theme",
-    selectedTheme
-  );
+  document.documentElement.dataset.theme = selected;
 
   if (themeButton) {
-    themeButton.textContent =
-      selectedTheme === "dark" ? "☀" : "☾";
+
+    themeButton.textContent = selected === "dark" ? "☀" : "☾";
 
     themeButton.setAttribute(
       "aria-label",
-      selectedTheme === "dark"
+      selected === "dark"
         ? "Switch to light mode"
         : "Switch to dark mode"
     );
+
+    themeButton.title =
+      selected === "dark"
+        ? "Light mode"
+        : "Dark mode";
+
+  }
+
+  const themeMeta = $('meta[name="theme-color"]');
+
+  if (themeMeta) {
+    themeMeta.content = selected === "dark"
+      ? "#09090b"
+      : "#f8f9fa";
   }
 
   try {
-    localStorage.setItem(
-      "portfolio-theme",
-      selectedTheme
-    );
-  } catch (error) {
-    // Theme still works without local storage.
+    localStorage.setItem(CONFIG.themeKey, selected);
+  } catch {
+    // Theme remains functional without local storage.
   }
 
 }
 
-applyTheme(savedTheme);
+function toggleTheme() {
 
-themeButton?.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
 
-  const currentTheme =
-    document.documentElement.getAttribute("data-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
 
-  applyTheme(
-    currentTheme === "dark" ? "light" : "dark"
+}
+
+applyTheme(getSavedTheme());
+
+themeButton?.addEventListener("click", toggleTheme);
+
+/* ==========================================
+   MOBILE NAVIGATION
+   ========================================== */
+
+const menuButton = $("#menuButton");
+const mobileMenu = $("#mobileMenu");
+
+function closeMenu() {
+
+  if (!mobileMenu || !menuButton) return;
+
+  mobileMenu.hidden = true;
+
+  menuButton.textContent = "☰";
+
+  menuButton.setAttribute("aria-expanded", "false");
+
+  menuButton.setAttribute("aria-label", "Open menu");
+
+}
+
+menuButton?.addEventListener("click", () => {
+
+  if (!mobileMenu) return;
+
+  const opening = mobileMenu.hidden;
+
+  mobileMenu.hidden = !opening;
+
+  menuButton.textContent = opening ? "✕" : "☰";
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(opening)
+  );
+
+  menuButton.setAttribute(
+    "aria-label",
+    opening ? "Close menu" : "Open menu"
   );
 
 });
 
-/* SCROLL REVEAL */
+$$("#mobileMenu a").forEach(link => {
 
-const reveals = document.querySelectorAll(".reveal");
+  link.addEventListener("click", closeMenu);
 
-if ("IntersectionObserver" in window) {
+});
 
-  const revealObserver = new IntersectionObserver(
+window.addEventListener("resize", () => {
+
+  if (window.innerWidth > 1080) {
+    closeMenu();
+  }
+
+});
+
+/* ==========================================
+   SCROLL REVEAL
+   ========================================== */
+
+function initializeReveal() {
+
+  const elements = $$(".reveal");
+
+  if (
+    reducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
+
+    elements.forEach(element => {
+      element.classList.add("visible");
+    });
+
+    return;
+
+  }
+
+  const observer = new IntersectionObserver(
     entries => {
 
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
 
-          entry.target.classList.add("show");
+          entry.target.classList.add("visible");
 
-          revealObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
 
         }
 
@@ -125,47 +195,59 @@ if ("IntersectionObserver" in window) {
 
     },
     {
-      threshold: 0.08
+      threshold: 0,
+      rootMargin: "0px 0px -35px 0px"
     }
   );
 
-  reveals.forEach(element => {
-    revealObserver.observe(element);
-  });
+  document.documentElement.classList.add("js");
 
-} else {
+  elements.forEach(element => {
 
-  reveals.forEach(element => {
-    element.classList.add("show");
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+
+      element.classList.add("visible");
+
+    } else {
+
+      observer.observe(element);
+
+    }
+
   });
 
 }
 
-/* ANIMATED STATISTICS */
+initializeReveal();
 
-const counters = document.querySelectorAll("[data-count]");
-
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
+/* ==========================================
+   ANIMATED IMPACT METRICS
+   ========================================== */
 
 function animateCounter(element) {
 
   const target = Number(element.dataset.count);
+
   const suffix = element.dataset.suffix || "";
-  const duration = 1100;
+
+  if (!Number.isFinite(target)) return;
 
   if (reducedMotion) {
-    element.textContent = target + suffix;
+
+    element.textContent = target.toLocaleString() + suffix;
+
     return;
+
   }
 
-  const start = performance.now();
+  const duration = 1100;
 
-  function update(currentTime) {
+  const startTime = performance.now();
+
+  function update(now) {
 
     const progress = Math.min(
-      (currentTime - start) / duration,
+      (now - startTime) / duration,
       1
     );
 
@@ -173,10 +255,12 @@ function animateCounter(element) {
 
     const value = Math.round(target * eased);
 
-    element.textContent = value + suffix;
+    element.textContent = value.toLocaleString() + suffix;
 
     if (progress < 1) {
+
       requestAnimationFrame(update);
+
     }
 
   }
@@ -187,7 +271,7 @@ function animateCounter(element) {
 
 if ("IntersectionObserver" in window) {
 
-  const counterObserver = new IntersectionObserver(
+  const metricObserver = new IntersectionObserver(
     entries => {
 
       entries.forEach(entry => {
@@ -196,7 +280,7 @@ if ("IntersectionObserver" in window) {
 
           animateCounter(entry.target);
 
-          counterObserver.unobserve(entry.target);
+          metricObserver.unobserve(entry.target);
 
         }
 
@@ -204,53 +288,60 @@ if ("IntersectionObserver" in window) {
 
     },
     {
-      threshold: 0.4
+      threshold: 0.5
     }
   );
 
-  counters.forEach(counter => {
-    counterObserver.observe(counter);
+  $$("[data-count]").forEach(element => {
+
+    metricObserver.observe(element);
+
   });
 
 }
 
-/* PROJECT FILTERING */
+/* ==========================================
+   PROJECT FILTERING
+   ========================================== */
 
-const filters = document.querySelectorAll(".filter");
+const filterButtons = $$(".filter-button");
 
-const projects = document.querySelectorAll(
-  ".project-card"
-);
+const workCards = $$(".work-card");
 
-filters.forEach(button => {
+const projectCount = $("#projectCount");
 
-  button.addEventListener("click", () => {
+function filterProjects(category) {
 
-    const selected = button.dataset.filter;
+  let visibleCount = 0;
 
-    filters.forEach(filter => {
+  filterButtons.forEach(button => {
 
-      filter.classList.remove("active");
-      filter.setAttribute("aria-pressed", "false");
+    const active = button.dataset.filter === category;
 
-    });
+    button.classList.toggle("active", active);
 
-    button.classList.add("active");
-    button.setAttribute("aria-pressed", "true");
+    button.setAttribute(
+      "aria-pressed",
+      String(active)
+    );
 
-    projects.forEach(project => {
+  });
 
-      const category = project.dataset.category;
+  workCards.forEach(card => {
 
-      const visible =
-        selected === "all" ||
-        selected === category;
+    const visible =
+      category === "all" ||
+      card.dataset.category === category;
 
-      project.hidden = !visible;
+    card.hidden = !visible;
 
-      if (visible && !reducedMotion && project.animate) {
+    if (visible) {
 
-        project.animate(
+      visibleCount++;
+
+      if (!reducedMotion && card.animate) {
+
+        card.animate(
           [
             {
               opacity: 0,
@@ -262,615 +353,825 @@ filters.forEach(button => {
             }
           ],
           {
-            duration: 250,
+            duration: 220,
             easing: "ease-out"
           }
         );
 
       }
 
-    });
+    }
+
+  });
+
+  if (projectCount) {
+
+    projectCount.textContent =
+      `${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
+
+  }
+
+}
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    filterProjects(button.dataset.filter);
 
   });
 
 });
 
-/* =========================================
-   EXPERIENCE AND CASE STUDY CONTENT
-   ========================================= */
+/* ==========================================
+   SEARCHABLE SKILLS
+   ========================================== */
 
-const modalContent = {
+const skillSearch = $("#skillSearch");
 
-  /* KPMG */
+const clearSkillSearch = $("#clearSkillSearch");
+
+const resetSkills = $("#resetSkills");
+
+const skillCount = $("#skillCount");
+
+const noSkills = $("#noSkills");
+
+const skillCategories = $$(".skill-category");
+
+const allSkills = $$(".skill-item");
+
+function searchSkills(query = "") {
+
+  const search = query.trim().toLowerCase();
+
+  let totalVisible = 0;
+
+  skillCategories.forEach(category => {
+
+    let categoryVisible = 0;
+
+    $$(".skill-item", category).forEach(skill => {
+
+      const searchableText = (
+        skill.textContent +
+        " " +
+        $(".skill-category-header", category).textContent
+      ).toLowerCase();
+
+      const visible = searchableText.includes(search);
+
+      skill.hidden = !visible;
+
+      if (visible) {
+
+        categoryVisible++;
+
+        totalVisible++;
+
+      }
+
+    });
+
+    category.hidden = categoryVisible === 0;
+
+  });
+
+  if (skillCount) {
+
+    skillCount.textContent = search
+
+      ? `${totalVisible} of ${allSkills.length} skills`
+
+      : `${allSkills.length} skills`;
+
+  }
+
+  if (clearSkillSearch) {
+
+    clearSkillSearch.hidden = search.length === 0;
+
+  }
+
+  if (noSkills) {
+
+    noSkills.hidden = totalVisible !== 0;
+
+  }
+
+}
+
+function clearSkills() {
+
+  if (!skillSearch) return;
+
+  skillSearch.value = "";
+
+  searchSkills("");
+
+  skillSearch.focus();
+
+}
+
+skillSearch?.addEventListener("input", event => {
+
+  searchSkills(event.target.value);
+
+});
+
+clearSkillSearch?.addEventListener("click", clearSkills);
+
+resetSkills?.addEventListener("click", clearSkills);
+
+searchSkills();
+
+/* ==========================================
+   PROFESSIONAL CONTENT
+   ========================================== */
+
+function metrics(items) {
+
+  return `
+    <div class="dialog-metrics">
+      ${items.map(item => `
+        <div class="dialog-metric">
+          <strong>${item.value}</strong>
+          <span>${item.label}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+}
+
+function note(text) {
+
+  return `<div class="dialog-note">${text}</div>`;
+
+}
+
+const details = {
+
+  /* KPMG — UPCOMING INTERNSHIP */
 
   kpmg: {
 
-    title: "KPMG | Incoming Compliance Advisory Intern - Global Mobility Service",
+    type: "UPCOMING PROFESSIONAL EXPERIENCE",
+
+    title: "KPMG LLP",
+
+    subtitle: "Incoming Compliance Advisory Intern - Global Mobility Service · January – March 2027",
 
     body: `
 
       <p>
-        <strong>Winter 2027 · Dallas, Texas</strong>
+        I'll be joining KPMG's Global Mobility Services
+        Compliance Center in Dallas, Texas, in January 2027.
+        This opportunity builds on my previous experience
+        in technology risk, enterprise systems, and consulting.
       </p>
 
-      <p>
-        I'm excited to be joining KPMG's Global Mobility
-        Services Compliance Center in January 2027.
-        This opportunity represents the next step in my
-        professional journey, building on my previous
-        experience in technology risk, business systems,
-        and consulting.
-      </p>
-
-      <h3>Areas of interest</h3>
+      <h3>Expected areas of focus</h3>
 
       <ul>
-        <li>Global mobility compliance</li>
-        <li>Regulatory requirements and documentation</li>
-        <li>Business processes and operational efficiency</li>
-        <li>Professional services and client support</li>
+
+        <li>
+          Assess global mobility compliance risks and analyze
+          employee compensation data to support regulatory
+          requirements.
+        </li>
+
+        <li>
+          Collaborate with engagement teams to evaluate
+          compliance procedures and potential operational risks.
+        </li>
+
+        <li>
+          Support reporting accuracy, internal processes,
+          and client compliance strategies.
+        </li>
+
       </ul>
 
-      <h3>Why KPMG?</h3>
+      <h3>What I'm looking forward to</h3>
 
       <p>
-        I'm looking forward to learning from experienced
-        professionals, gaining exposure to a different
-        area of professional services, and continuing
-        to develop my understanding of how organizations
-        navigate complex business requirements.
+        I'm excited to gain exposure to another area of
+        professional services and continue developing my
+        analytical, regulatory, and client-service capabilities.
       </p>
 
-      <div class="modal-note">
-        This is an upcoming internship. Responsibilities,
-        projects, and accomplishments will be updated
-        following the experience.
-      </div>
+      ${note(
+        "This internship has not started. The responsibilities above are anticipated, not completed accomplishments."
+      )}
 
     `
 
   },
 
-  /* RSM */
+  /* RSM — REAL PROFESSIONAL EXPERIENCE */
 
   rsm: {
 
-    title: "RSM US LLP | Technology Risk Consulting",
+    type: "PROFESSIONAL EXPERIENCE",
+
+    title: "RSM US LLP",
+
+    subtitle: "Technology Risk Consulting Intern · June – August 2026",
 
     body: `
-
-      <p>
-        <strong>June – August 2026 · Houston, Texas</strong>
-      </p>
 
       <p>
         During my internship at RSM, I supported technology
-        risk consulting engagements focused on IT general
-        controls, SOX 404 compliance, and internal audit.
-        The experience gave me a closer look at the
-        enterprise systems businesses depend on and the
-        controls that support reliable operations.
+        risk consulting engagements involving IT general
+        controls, SOX 404 compliance, enterprise applications,
+        and internal audit.
       </p>
 
-      <div class="modal-metrics">
+      ${metrics([
+        { value: "28", label: "IT processes and controls evaluated" },
+        { value: "9+", label: "Enterprise applications" },
+        { value: "1,200", label: "Rows in automation demonstration" }
+      ])}
 
-        <div class="modal-metric">
-          <strong>30+</strong>
-          <span>Engagement deliverables</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>8</strong>
-          <span>Weeks of consulting experience</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>SOX</strong>
-          <span>IT controls and compliance</span>
-        </div>
-
-      </div>
-
-      <h3>My responsibilities</h3>
+      <h3>Responsibilities and contributions</h3>
 
       <ul>
+
         <li>
-          Supported IT general controls testing and
-          documentation across enterprise applications.
+          Evaluated IT processes and controls by analyzing
+          risks, documenting deficiencies, and identifying
+          opportunities to strengthen internal controls.
         </li>
 
         <li>
-          Evaluated user access reviews, privileged access
-          reviews, and user provisioning processes.
+          Collaborated with stakeholders to investigate
+          access management and change control exceptions.
         </li>
 
         <li>
-          Supported change management, job monitoring,
-          and other technology control workstreams.
+          Validated supporting documentation and assessed
+          control effectiveness to support technology risk
+          assessments and audit readiness.
         </li>
 
         <li>
-          Reviewed supporting evidence and prepared
-          engagement deliverables.
+          Supported workstreams involving user access reviews,
+          privileged access, provisioning, change management,
+          and job monitoring.
         </li>
 
         <li>
-          Collaborated with engagement teams to address
-          documentation requirements and review feedback.
-        </li>
-      </ul>
-
-      <h3>What I learned</h3>
-
-      <p>
-        I developed a stronger understanding of enterprise
-        technology environments, risk management, and
-        the importance of communicating technical findings
-        clearly. I also gained experience working
-        independently while managing multiple deliverables.
-      </p>
-
-      <div class="modal-note">
-        Client names, confidential documentation, and
-        engagement-specific information have been
-        intentionally excluded.
-      </div>
-
-    `
-
-  },
-
-  /* TRAN SYSTEMS ADVISORY */
-
-  tsa: {
-
-    title: "Tran Systems Advisory | Founder & Web Consultant",
-
-    body: `
-
-      <p>
-        <strong>February 2026 – Present</strong>
-      </p>
-
-      <p>
-        I started Tran Systems Advisory to combine my
-        interest in technology, entrepreneurship, and
-        working directly with people. The initiative
-        focuses on creating practical websites that
-        reflect each client's personal or professional brand.
-      </p>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>4+</strong>
-          <span>Client websites</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>7 days</strong>
-          <span>Typical delivery target</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>30%</strong>
-          <span>Reduction in revision cycles</span>
-        </div>
-
-      </div>
-
-      <h3>What I do</h3>
-
-      <ul>
-        <li>
-          Work directly with clients to understand
-          their goals and website requirements.
+          Developed and presented AI-driven automation
+          recommendations through a 1,200-row data
+          transformation demonstration.
         </li>
 
-        <li>
-          Develop responsive websites using HTML,
-          CSS, JavaScript, and GitHub Pages.
-        </li>
-
-        <li>
-          Translate client feedback into practical
-          design and functionality improvements.
-        </li>
-
-        <li>
-          Manage project delivery, revisions,
-          communication, and deployment.
-        </li>
-      </ul>
-
-      <h3>Why I started it</h3>
-
-      <p>
-        I wanted to build something of my own while
-        applying the technical and business skills
-        I've developed through school and internships.
-        It's also given me the opportunity to learn
-        what it means to own a project from beginning
-        to end.
-      </p>
-
-      <img
-        src="katherine-client.jpeg"
-        alt="Tran Systems Advisory client project"
-        loading="lazy"
-      >
-
-    `
-
-  },
-
-  /* ENDRESS+HAUSER */
-
-  eh: {
-
-    title: "Endress+Hauser | Business Systems Analyst",
-
-    body: `
-
-      <p>
-        <strong>Summer 2025 · Houston, Texas</strong>
-      </p>
-
-      <p>
-        I worked within the Gas Measurement division,
-        supporting enterprise systems and operational
-        improvement initiatives. My work combined
-        stakeholder coordination, data analytics,
-        vendor communication, and process automation.
-      </p>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>75%</strong>
-          <span>Less manual data entry</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>40%</strong>
-          <span>Faster fulfillment</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>25%</strong>
-          <span>Fewer urgent requests</span>
-        </div>
-
-      </div>
-
-      <h3>Key initiatives</h3>
-
-      <ul>
-        <li>
-          Supported barcode scanning integration
-          within SAP-related fulfillment workflows.
-        </li>
-
-        <li>
-          Coordinated working meetings with internal
-          stakeholders and external software vendors.
-        </li>
-
-        <li>
-          Analyzed expedited order trends and
-          identified operational bottlenecks.
-        </li>
-
-        <li>
-          Developed automated reporting using
-          Excel VBA and Power BI.
-        </li>
-
-        <li>
-          Supported enterprise systems roadmap
-          and process improvement initiatives.
-        </li>
-      </ul>
-
-      <img
-        src="eh-team.jpg"
-        alt="Endress+Hauser internship team"
-        loading="lazy"
-      >
-
-      <div class="modal-note">
-        Project descriptions are provided at a high level.
-        Internal systems screenshots and confidential
-        business information are not included.
-      </div>
-
-    `
-
-  },
-
-  /* SAP BARCODE PROJECT */
-
-  barcode: {
-
-    title: "SAP Barcode Integration & Process Automation",
-
-    body: `
-
-      <p>
-        <strong>Endress+Hauser · Summer 2025</strong>
-      </p>
-
-      <h3>The challenge</h3>
-
-      <p>
-        Manual data entry within fulfillment workflows
-        created unnecessary processing time and limited
-        the scalability of day-to-day operations.
-      </p>
-
-      <h3>My approach</h3>
-
-      <ul>
-        <li>
-          Coordinated between internal teams and
-          external software vendors.
-        </li>
-
-        <li>
-          Led working meetings to align project
-          requirements and implementation decisions.
-        </li>
-
-        <li>
-          Supported barcode scanning workflow
-          improvements connected to SAP.
-        </li>
-      </ul>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>75%</strong>
-          <span>Reduction in manual entry</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>40%</strong>
-          <span>Faster fulfillment</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>3</strong>
-          <span>Process enhancements</span>
-        </div>
-
-      </div>
-
-      <h3>Tools and skills</h3>
-
-      <p>
-        SAP S/4HANA, ERP workflows, process mapping,
-        stakeholder management, vendor coordination,
-        and business analysis.
-      </p>
-
-    `
-
-  },
-
-  /* EXPEDITED ORDER ANALYTICS */
-
-  expedited: {
-
-    title: "Expedited Order Analytics & Business Intelligence",
-
-    body: `
-
-      <p>
-        <strong>Endress+Hauser · Summer 2025</strong>
-      </p>
-
-      <h3>The challenge</h3>
-
-      <p>
-        Expedited orders were creating additional pressure
-        on production and fulfillment teams. The goal was
-        to identify what was driving urgent requests and
-        provide leadership with better operational visibility.
-      </p>
-
-      <h3>My approach</h3>
-
-      <ul>
-        <li>
-          Analyzed more than 120,000 order records
-          to identify trends and bottlenecks.
-        </li>
-
-        <li>
-          Developed automated dashboards using
-          Excel VBA and Power BI.
-        </li>
-
-        <li>
-          Translated operational data into actionable
-          reporting for business stakeholders.
-        </li>
-      </ul>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>25%</strong>
-          <span>Fewer urgent requests</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>15%</strong>
-          <span>Higher throughput</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>40%</strong>
-          <span>Less reporting time</span>
-        </div>
-
-      </div>
-
-      <h3>Tools and skills</h3>
-
-      <p>
-        Power BI, Excel VBA, SAP data, business intelligence,
-        data visualization, and operational analytics.
-      </p>
-
-    `
-
-  },
-
-  /* META CASE COMPETITION */
-
-  meta: {
-
-    title: "Meta AI Content Moderation | Business Planning Case",
-
-    body: `
-
-      <p>
-        <strong>ABSA Meta Case Competition · Fall 2025</strong>
-      </p>
-
-      <h3>The challenge</h3>
-
-      <p>
-        Our team evaluated how an AI-enabled content
-        moderation operating model could improve
-        efficiency while maintaining quality,
-        accountability, and human oversight.
-      </p>
-
-      <h3>Our proposed solution</h3>
-
-      <ul>
-        <li>
-          Designed an AI-driven moderation workflow
-          with human-in-the-loop checkpoints.
-        </li>
-
-        <li>
-          Developed an operating model focused on
-          scalability and clear ownership.
-        </li>
-
-        <li>
-          Recommended a phased implementation
-          approach from pilot to broader rollout.
-        </li>
-      </ul>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>20%</strong>
-          <span>Projected backlog reduction</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>30%</strong>
-          <span>Projected efficiency improvement</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>12%</strong>
-          <span>Projected review cost reduction</span>
-        </div>
-
-      </div>
-
-      <h3>Skills applied</h3>
-
-      <p>
-        AI strategy, business planning, operating model
-        design, process improvement, teamwork,
-        and executive communication.
-      </p>
-
-      <div class="modal-note">
-        This was a university case competition, not
-        employment at Meta. All impact figures represent
-        projected outcomes from the proposed solution.
-      </div>
-
-    `
-
-  },
-
-  /* CUBIO */
-
-  cubio: {
-
-    title: "CUBIO Innovation Hub | Business Strategy",
-
-    body: `
-
-      <p>
-        <strong>September – November 2024</strong>
-      </p>
-
-      <p>
-        I collaborated with an eight-person team on
-        a business strategy engagement focused on
-        identifying opportunities and developing
-        actionable recommendations for leadership.
-      </p>
-
-      <div class="modal-metrics">
-
-        <div class="modal-metric">
-          <strong>8</strong>
-          <span>Team members</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>3</strong>
-          <span>Strategic recommendations</span>
-        </div>
-
-        <div class="modal-metric">
-          <strong>CEO</strong>
-          <span>Executive presentation</span>
-        </div>
-
-      </div>
-
-      <h3>My contributions</h3>
-
-      <ul>
-        <li>
-          Conducted research to evaluate business
-          opportunities and strategic priorities.
-        </li>
-
-        <li>
-          Collaborated with team members to synthesize
-          findings into practical recommendations.
-        </li>
-
-        <li>
-          Supported project coordination and
-          executive-facing presentation development.
-        </li>
-
-        <li>
-          Presented recommendations to leadership.
-        </li>
       </ul>
 
       <h3>Skills developed</h3>
 
       <p>
-        Business strategy, market research, collaboration,
-        stakeholder communication, and executive storytelling.
+        Technology risk assessment, ITGC testing, SOX 404,
+        internal controls, evidence evaluation, enterprise
+        systems, stakeholder communication, and AI automation.
+      </p>
+
+      <h3>Professional growth</h3>
+
+      <p>
+        This experience strengthened my ability to work
+        independently, manage multiple deliverables, and
+        understand how enterprise technology and internal
+        controls support reliable business operations.
+      </p>
+
+      ${note(
+        "Client names, confidential documentation, and engagement-specific information are intentionally excluded."
+      )}
+
+    `
+
+  },
+
+  /* ENDRESS+HAUSER — REAL PROFESSIONAL EXPERIENCE */
+
+  eh: {
+
+    type: "PROFESSIONAL EXPERIENCE",
+
+    title: "Endress+Hauser",
+
+    subtitle: "Business Systems Analyst Intern · May – August 2025",
+
+    body: `
+
+      <p>
+        I worked within the Gas Measurement division,
+        supporting enterprise systems and operational
+        improvement initiatives through data analysis,
+        reporting automation, and SAP-integrated workflows.
+      </p>
+
+      ${metrics([
+        { value: "120K+", label: "SAP records analyzed" },
+        { value: "75%", label: "Less manual processing time" },
+        { value: "40%", label: "Reduction in reporting time" }
+      ])}
+
+      <h3>Responsibilities and contributions</h3>
+
+      <ul>
+
+        <li>
+          Analyzed more than 120,000 SAP records to identify
+          process bottlenecks and operational inefficiencies.
+        </li>
+
+        <li>
+          Developed data-driven recommendations that
+          contributed to a 25% reduction in expedited orders.
+        </li>
+
+        <li>
+          Automated operational reporting through Power BI
+          and Excel dashboards to improve KPI visibility
+          and decision-making.
+        </li>
+
+        <li>
+          Supported implementation of SAP-integrated barcode
+          scanning workflows by evaluating existing processes
+          and identifying automation opportunities.
+        </li>
+
+        <li>
+          Coordinated with internal stakeholders and
+          external software vendors to support workflow
+          improvements.
+        </li>
+
+      </ul>
+
+      <h3>Tools and capabilities</h3>
+
+      <p>
+        SAP ERP, Power BI, Excel VBA, data analysis,
+        process automation, stakeholder management,
+        operational reporting, and business systems analysis.
+      </p>
+
+      ${note(
+        "Project information is presented at a high level. Internal company materials and confidential operational data are not displayed."
+      )}
+
+    `
+
+  },
+
+  /* CUBIO — REAL PROFESSIONAL EXPERIENCE */
+
+  cubio: {
+
+    type: "PROFESSIONAL EXPERIENCE",
+
+    title: "CUBIO Innovation Hub",
+
+    subtitle: "Business Strategy Analyst Intern · September – November 2024",
+
+    body: `
+
+      <p>
+        I collaborated with a team on business strategy
+        initiatives involving market research, operational
+        analysis, and business planning.
+      </p>
+
+      ${metrics([
+        { value: "30+", label: "Companies analyzed" },
+        { value: "3", label: "Strategic recommendations" },
+        { value: "3", label: "Business cases developed" }
+      ])}
+
+      <h3>Responsibilities and contributions</h3>
+
+      <ul>
+
+        <li>
+          Analyzed market and operational data across
+          more than 30 companies to identify growth
+          opportunities and business challenges.
+        </li>
+
+        <li>
+          Developed three business cases through market
+          research, competitive analysis, and quantitative
+          findings.
+        </li>
+
+        <li>
+          Synthesized research into actionable strategic
+          recommendations for stakeholders.
+        </li>
+
+        <li>
+          Collaborated with team members to develop
+          executive-facing presentations and recommendations.
+        </li>
+
+      </ul>
+
+      <h3>Skills developed</h3>
+
+      <p>
+        Market research, competitive analysis, business
+        strategy, quantitative analysis, collaboration,
+        and executive communication.
+      </p>
+
+    `
+
+  },
+
+  /* SAP — PROFESSIONAL INITIATIVE */
+
+  barcode: {
+
+    type: "PROFESSIONAL PROJECT",
+
+    title: "SAP Barcode Integration",
+
+    subtitle: "Endress+Hauser · Enterprise Systems & Process Automation",
+
+    body: `
+
+      <h3>Business challenge</h3>
+
+      <p>
+        Manual processing within fulfillment workflows
+        created additional administrative effort and
+        opportunities for data entry errors.
+      </p>
+
+      <h3>My contribution</h3>
+
+      <ul>
+
+        <li>
+          Evaluated existing workflows to identify
+          opportunities for automation.
+        </li>
+
+        <li>
+          Supported implementation of barcode scanning
+          processes integrated with SAP.
+        </li>
+
+        <li>
+          Coordinated communication between internal
+          stakeholders and external software vendors.
+        </li>
+
+        <li>
+          Supported working meetings to align requirements
+          and workflow improvements.
+        </li>
+
+      </ul>
+
+      ${metrics([
+        { value: "75%", label: "Reduction in manual processing time" },
+        { value: "SAP", label: "Enterprise systems integration" },
+        { value: "ERP", label: "Fulfillment workflow improvement" }
+      ])}
+
+      <h3>Technical and business skills</h3>
+
+      <p>
+        SAP ERP, business process analysis, workflow
+        automation, requirements evaluation, and
+        stakeholder coordination.
+      </p>
+
+      ${note(
+        "This was a real professional initiative completed during my Endress+Hauser internship."
+      )}
+
+    `
+
+  },
+
+  /* ANALYTICS — PROFESSIONAL INITIATIVE */
+
+  analytics: {
+
+    type: "PROFESSIONAL PROJECT",
+
+    title: "Operational Analytics & Reporting",
+
+    subtitle: "Endress+Hauser · Business Intelligence",
+
+    body: `
+
+      <h3>Business challenge</h3>
+
+      <p>
+        Operational reporting and expedited order
+        management required better visibility into
+        trends, bottlenecks, and performance indicators.
+      </p>
+
+      <h3>My contribution</h3>
+
+      <ul>
+
+        <li>
+          Analyzed more than 120,000 SAP records to
+          identify operational inefficiencies.
+        </li>
+
+        <li>
+          Developed Power BI and Excel dashboards
+          to automate reporting and improve KPI visibility.
+        </li>
+
+        <li>
+          Translated analytical findings into practical
+          recommendations for business stakeholders.
+        </li>
+
+      </ul>
+
+      ${metrics([
+        { value: "120K+", label: "SAP records analyzed" },
+        { value: "25%", label: "Reduction in expedited orders" },
+        { value: "40%", label: "Reduction in reporting time" }
+      ])}
+
+      <h3>Tools used</h3>
+
+      <p>
+        SAP data, Power BI, Microsoft Excel, VBA,
+        data visualization, and operational analytics.
+      </p>
+
+      ${note(
+        "The illustrations on this website are conceptual and do not reproduce internal company dashboards or data."
+      )}
+
+    `
+
+  },
+
+  /* RSM AUTOMATION — PROFESSIONAL INITIATIVE */
+
+  automation: {
+
+    type: "PROFESSIONAL PROJECT",
+
+    title: "AI-Driven Data Transformation",
+
+    subtitle: "RSM US LLP · Technology Risk Consulting",
+
+    body: `
+
+      <h3>Business challenge</h3>
+
+      <p>
+        Repetitive data preparation and transformation
+        activities can create unnecessary manual effort
+        within professional services workflows.
+      </p>
+
+      <h3>My contribution</h3>
+
+      <ul>
+
+        <li>
+          Identified opportunities to improve operational
+          efficiency through AI-driven automation.
+        </li>
+
+        <li>
+          Developed and presented automation
+          recommendations using a practical
+          1,200-row data transformation demonstration.
+        </li>
+
+        <li>
+          Demonstrated how the transformation could
+          reduce processing time from hours to minutes.
+        </li>
+
+      </ul>
+
+      ${metrics([
+        { value: "1,200", label: "Rows in the demonstration" },
+        { value: "Hours", label: "Previous processing time scale" },
+        { value: "Minutes", label: "Demonstrated processing time scale" }
+      ])}
+
+      <h3>Capabilities demonstrated</h3>
+
+      <p>
+        AI automation, data transformation, process
+        optimization, analytical problem solving,
+        and presentation of technical recommendations.
+      </p>
+
+      ${note(
+        "These results describe the automation demonstration, not a verified firm-wide production implementation. Confidential data and internal implementation details are excluded."
+      )}
+
+    `
+
+  },
+
+  /* TRAN SYSTEMS ADVISORY — INDEPENDENT BUSINESS */
+
+  tsa: {
+
+    type: "ENTREPRENEURSHIP & INDEPENDENT CONSULTING",
+
+    title: "Tran Systems Advisory",
+
+    subtitle: "Founder & Digital Portfolio Consultant · February – June 2026",
+
+    body: `
+
+      <p>
+        I founded Tran Systems Advisory as an independent
+        digital consulting business focused on helping
+        clients establish a stronger professional presence
+        through customized websites and portfolio solutions.
+      </p>
+
+      ${metrics([
+        { value: "4+", label: "Customized client websites" },
+        { value: "$500+", label: "Client engagements" },
+        { value: "End-to-end", label: "Project ownership" }
+      ])}
+
+      <h3>Services and responsibilities</h3>
+
+      <ul>
+
+        <li>
+          Worked directly with clients to understand
+          their goals, requirements, and professional branding.
+        </li>
+
+        <li>
+          Designed and developed responsive websites
+          and personalized portfolio solutions.
+        </li>
+
+        <li>
+          Managed client communication, project planning,
+          revisions, deployment, and delivery.
+        </li>
+
+        <li>
+          Applied digital strategy and technical
+          development skills to real client engagements.
+        </li>
+
+      </ul>
+
+      <h3>What I learned</h3>
+
+      <p>
+        Running an independent business gave me experience
+        owning projects from beginning to end, translating
+        client requirements into practical solutions,
+        and balancing technical decisions with business goals.
+      </p>
+
+    `
+
+  },
+
+  /* META — ACADEMIC CASE STUDY */
+
+  meta: {
+
+    type: "ACADEMIC CASE STUDY",
+
+    title: "Meta AI Strategy & Process Optimization",
+
+    subtitle: "Risk & Process Improvement Analyst · October – November 2025",
+
+    body: `
+
+      <h3>Case objective</h3>
+
+      <p>
+        Our team evaluated opportunities to improve
+        Meta's content moderation workflows through
+        AI-enabled process optimization while maintaining
+        human oversight and accountability.
+      </p>
+
+      <h3>Proposed approach</h3>
+
+      <ul>
+
+        <li>
+          Conducted competitive and process analysis
+          to identify operational bottlenecks.
+        </li>
+
+        <li>
+          Developed three AI-driven recommendations
+          targeting content moderation workflows.
+        </li>
+
+        <li>
+          Evaluated a human-in-the-loop approach
+          combining automation with human validation.
+        </li>
+
+      </ul>
+
+      ${metrics([
+        { value: "3", label: "AI-driven recommendations" },
+        { value: "20%", label: "Projected backlog reduction" },
+        { value: "AI", label: "Process optimization strategy" }
+      ])}
+
+      <h3>Skills applied</h3>
+
+      <p>
+        AI strategy, competitive analysis, risk assessment,
+        process improvement, business planning,
+        and collaborative problem solving.
+      </p>
+
+      ${note(
+        "This was an academic case competition, not employment at Meta. The 20% backlog reduction is a projected outcome, not a measured implementation result."
+      )}
+
+    `
+
+  },
+
+  /* ABSA — LEADERSHIP EXPERIENCE */
+
+  mentor: {
+
+    type: "LEADERSHIP EXPERIENCE",
+
+    title: "Asian Business Student Association",
+
+    subtitle: "Professional Development Mentor · August 2026 – Present",
+
+    body: `
+
+      <p>
+        As a professional development mentor, I support
+        students as they navigate internship recruiting,
+        résumé development, interview preparation,
+        and professional growth.
+      </p>
+
+      ${metrics([
+        { value: "18", label: "Students mentored" },
+        { value: "10+", label: "Coaching sessions led" },
+        { value: "20%", label: "Students securing internships" }
+      ])}
+
+      <h3>Mentorship responsibilities</h3>
+
+      <ul>
+
+        <li>
+          Provide individualized résumé feedback
+          and internship recruiting guidance.
+        </li>
+
+        <li>
+          Lead coaching sessions focused on professional
+          development and actionable recruiting strategies.
+        </li>
+
+        <li>
+          Help students translate career interests
+          into practical next steps.
+        </li>
+
+        <li>
+          Share insights from my own internship and
+          professional development experiences.
+        </li>
+
+      </ul>
+
+      <h3>Why mentorship matters to me</h3>
+
+      <p>
+        I value being able to share what I've learned
+        with other students and help them navigate
+        opportunities that can shape their careers.
       </p>
 
     `
@@ -879,108 +1180,488 @@ const modalContent = {
 
 };
 
-/* =========================================
-   MODAL FUNCTIONALITY
-   ========================================= */
+/* ==========================================
+   DIALOG MANAGEMENT
+   ========================================== */
 
-const modal = document.getElementById("modal");
-const modalTitle = document.getElementById("modalTitle");
-const modalBody = document.getElementById("modalBody");
+const detailDialog = $("#detailDialog");
 
-const closeModalButton =
-  document.getElementById("closeModal");
+const commandDialog = $("#commandDialog");
 
-const closeModalBottom =
-  document.getElementById("closeModalBottom");
+const imageDialog = $("#imageDialog");
 
-let lastFocusedElement = null;
+const dialogs = $$(".dialog");
 
-function openModal(key) {
+const dialogFocus = new WeakMap();
 
-  const content = modalContent[key];
+function openDialog(dialog) {
 
-  if (!content || !modal) {
-    return;
-  }
+  if (!dialog || dialog.open) return;
 
-  lastFocusedElement = document.activeElement;
+  dialogs.forEach(other => {
 
-  modalTitle.textContent = content.title;
-  modalBody.innerHTML = content.body;
+    if (other !== dialog && other.open) {
 
-  if (!modal.open) {
-    modal.showModal();
-  }
+      other.close();
+
+    }
+
+  });
+
+  dialogFocus.set(dialog, document.activeElement);
+
+  dialog.showModal();
 
   document.body.style.overflow = "hidden";
 
-  modal.scrollTop = 0;
-
-  closeModalButton?.focus();
-
 }
 
-function closeModal() {
+function closeDialog(dialog) {
 
-  if (modal?.open) {
-    modal.close();
+  if (dialog?.open) {
+
+    dialog.close();
+
   }
 
 }
 
-document.querySelectorAll("[data-modal]").forEach(button => {
+dialogs.forEach(dialog => {
 
-  button.addEventListener("click", () => {
+  dialog.addEventListener("close", () => {
 
-    openModal(button.dataset.modal);
+    const anotherOpen = dialogs.some(item => item.open);
+
+    if (!anotherOpen) {
+
+      document.body.style.overflow = "";
+
+      const previous = dialogFocus.get(dialog);
+
+      if (previous instanceof HTMLElement && previous.isConnected) {
+
+        previous.focus({ preventScroll: true });
+
+      }
+
+    }
+
+  });
+
+  dialog.addEventListener("click", event => {
+
+    if (event.target !== dialog) return;
+
+    const rect = dialog.getBoundingClientRect();
+
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (outside) {
+
+      closeDialog(dialog);
+
+    }
 
   });
 
 });
 
-closeModalButton?.addEventListener(
-  "click",
-  closeModal
-);
+$$("[data-close]").forEach(button => {
 
-closeModalBottom?.addEventListener(
-  "click",
-  closeModal
-);
+  button.addEventListener("click", () => {
 
-modal?.addEventListener("click", event => {
+    closeDialog(
+      document.getElementById(button.dataset.close)
+    );
 
-  if (event.target !== modal) {
+  });
+
+});
+
+/* ==========================================
+   EXPERIENCE AND PROJECT POPUPS
+   ========================================== */
+
+function openDetail(key) {
+
+  const content = details[key];
+
+  if (!content || !detailDialog) return;
+
+  $("#detailType").textContent = content.type;
+
+  $("#detailTitle").textContent = content.title;
+
+  $("#detailSubtitle").textContent = content.subtitle;
+
+  $("#detailBody").innerHTML = content.body;
+
+  openDialog(detailDialog);
+
+  detailDialog.scrollTop = 0;
+
+  $("[data-close]", detailDialog)?.focus();
+
+}
+
+$$("[data-detail]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    openDetail(button.dataset.detail);
+
+  });
+
+});
+
+/* ==========================================
+   PHOTO LIGHTBOX
+   ========================================== */
+
+$$("[data-image]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    if (!imageDialog) return;
+
+    const image = $("#largeImage");
+
+    const caption = button.dataset.caption || "";
+
+    image.src = button.dataset.image;
+
+    image.alt = caption;
+
+    $("#imageCaption").textContent = caption;
+
+    openDialog(imageDialog);
+
+  });
+
+});
+
+/* ==========================================
+   TOAST NOTIFICATIONS
+   ========================================== */
+
+const toast = $("#toast");
+
+let toastTimer;
+
+function showToast(message) {
+
+  if (!toast) return;
+
+  clearTimeout(toastTimer);
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  toastTimer = setTimeout(() => {
+
+    toast.classList.remove("show");
+
+  }, 3000);
+
+}
+
+/* ==========================================
+   COPY EMAIL
+   ========================================== */
+
+async function copyEmail() {
+
+  try {
+
+    await navigator.clipboard.writeText(CONFIG.email);
+
+    showToast("✓ Email copied to clipboard");
+
+  } catch {
+
+    showToast(CONFIG.email);
+
+  }
+
+}
+
+$("#copyEmail")?.addEventListener("click", copyEmail);
+
+/* ==========================================
+   QUICK COMMAND PALETTE
+   ========================================== */
+
+const commandButton = $("#commandButton");
+
+const commandSearch = $("#commandSearch");
+
+const commandResults = $("#commandResults");
+
+const noCommands = $("#noCommands");
+
+const commandItems = $$("[data-command]");
+
+let selectedCommand = 0;
+
+function visibleCommands() {
+
+  return commandItems.filter(item => !item.hidden);
+
+}
+
+function highlightCommand(index, scroll = false) {
+
+  const items = visibleCommands();
+
+  if (!items.length) {
+
+    selectedCommand = 0;
+
     return;
+
   }
 
-  const rect = modal.getBoundingClientRect();
+  selectedCommand = (
+    index + items.length
+  ) % items.length;
 
-  const outside =
-    event.clientX < rect.left ||
-    event.clientX > rect.right ||
-    event.clientY < rect.top ||
-    event.clientY > rect.bottom;
+  commandItems.forEach(item => {
 
-  if (outside) {
-    closeModal();
+    item.classList.remove("selected");
+
+  });
+
+  const selected = items[selectedCommand];
+
+  selected.classList.add("selected");
+
+  if (scroll) {
+
+    selected.scrollIntoView({
+      block: "nearest"
+    });
+
+  }
+
+}
+
+function searchCommands(query = "") {
+
+  const search = query.trim().toLowerCase();
+
+  commandItems.forEach(item => {
+
+    item.hidden = !item.textContent
+      .toLowerCase()
+      .includes(search);
+
+  });
+
+  if (noCommands) {
+
+    noCommands.hidden = visibleCommands().length > 0;
+
+  }
+
+  highlightCommand(0);
+
+}
+
+function openCommands() {
+
+  if (!commandDialog || !commandSearch) return;
+
+  closeMenu();
+
+  commandSearch.value = "";
+
+  searchCommands("");
+
+  openDialog(commandDialog);
+
+  if (commandResults) {
+
+    commandResults.scrollTop = 0;
+
+  }
+
+  commandSearch.focus();
+
+}
+
+function executeCommand(command) {
+
+  closeDialog(commandDialog);
+
+  switch (command) {
+
+    case "resume":
+
+      window.open(
+        CONFIG.resume,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      break;
+
+    case "linkedin":
+
+      window.open(
+        CONFIG.linkedin,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      break;
+
+    case "github":
+
+      window.open(
+        CONFIG.github,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      break;
+
+    case "email":
+
+      copyEmail();
+
+      break;
+
+    case "theme":
+
+      toggleTheme();
+
+      showToast("Color theme updated");
+
+      break;
+
+    default: {
+
+      const section = document.getElementById(command);
+
+      if (section) {
+
+        requestAnimationFrame(() => {
+
+          section.scrollIntoView({
+            behavior: reducedMotion ? "instant" : "smooth",
+            block: "start"
+          });
+
+          history.replaceState(
+            null,
+            "",
+            "#" + command
+          );
+
+        });
+
+      }
+
+    }
+
+  }
+
+}
+
+commandButton?.addEventListener("click", openCommands);
+
+commandSearch?.addEventListener("input", event => {
+
+  searchCommands(event.target.value);
+
+});
+
+commandItems.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    executeCommand(button.dataset.command);
+
+  });
+
+  button.addEventListener("mouseenter", () => {
+
+    const index = visibleCommands().indexOf(button);
+
+    if (index >= 0) {
+
+      highlightCommand(index);
+
+    }
+
+  });
+
+});
+
+commandDialog?.addEventListener("keydown", event => {
+
+  const items = visibleCommands();
+
+  if (!items.length) return;
+
+  if (event.key === "ArrowDown") {
+
+    event.preventDefault();
+
+    highlightCommand(selectedCommand + 1, true);
+
+  }
+
+  if (event.key === "ArrowUp") {
+
+    event.preventDefault();
+
+    highlightCommand(selectedCommand - 1, true);
+
+  }
+
+  if (
+    event.key === "Enter" &&
+    event.target === commandSearch
+  ) {
+
+    event.preventDefault();
+
+    executeCommand(
+      items[selectedCommand].dataset.command
+    );
+
   }
 
 });
 
-modal?.addEventListener("close", () => {
-
-  document.body.style.overflow = "";
-
-  if (lastFocusedElement) {
-    lastFocusedElement.focus();
-  }
-
-});
-
-/* ESCAPE KEY */
+/* GLOBAL KEYBOARD SHORTCUTS */
 
 document.addEventListener("keydown", event => {
+
+  if (
+    (event.metaKey || event.ctrlKey) &&
+    event.key.toLowerCase() === "k"
+  ) {
+
+    event.preventDefault();
+
+    if (commandDialog?.open) {
+
+      closeDialog(commandDialog);
+
+    } else {
+
+      openCommands();
+
+    }
+
+  }
 
   if (event.key === "Escape") {
 
@@ -990,86 +1671,60 @@ document.addEventListener("keydown", event => {
 
 });
 
-/* =========================================
-   SCROLL PROGRESS AND BACK TO TOP
-   ========================================= */
+/* ==========================================
+   SCROLL PROGRESS & ACTIVE NAVIGATION
+   ========================================== */
 
-const progressBar = document.getElementById("progress");
-const backTop = document.getElementById("backTop");
+const scrollProgress = $("#scrollProgress");
+
+const backTop = $("#backTop");
+
+const navLinks = $$(".desktop-nav a");
+
+const navSections = navLinks
+  .map(link => {
+
+    return document.getElementById(
+      link.getAttribute("href").slice(1)
+    );
+
+  })
+  .filter(Boolean);
+
+let scrollScheduled = false;
 
 function updateScroll() {
 
-  const scrollTop = window.scrollY;
+  const position = window.scrollY;
 
-  const scrollHeight =
+  const scrollable =
     document.documentElement.scrollHeight -
     window.innerHeight;
 
-  const progress =
-    scrollHeight > 0
-      ? (scrollTop / scrollHeight) * 100
-      : 0;
+  const progress = scrollable > 0
 
-  if (progressBar) {
+    ? (position / scrollable) * 100
 
-    progressBar.style.width =
+    : 0;
+
+  if (scrollProgress) {
+
+    scrollProgress.style.width =
       Math.min(100, Math.max(0, progress)) + "%";
 
   }
 
   if (backTop) {
 
-    backTop.classList.toggle(
-      "show",
-      scrollTop > 450
-    );
+    backTop.hidden = position < 600;
 
   }
 
-}
-
-window.addEventListener(
-  "scroll",
-  updateScroll,
-  { passive: true }
-);
-
-window.addEventListener("resize", updateScroll);
-
-updateScroll();
-
-backTop?.addEventListener("click", () => {
-
-  window.scrollTo({
-    top: 0,
-    behavior: reducedMotion ? "auto" : "smooth"
-  });
-
-});
-
-/* ACTIVE NAVIGATION LINK */
-
-const navLinks = document.querySelectorAll(".links a");
-
-const sections = Array.from(navLinks)
-  .map(link => {
-
-    const id = link.getAttribute("href");
-
-    return document.querySelector(id);
-
-  })
-  .filter(Boolean);
-
-function updateActiveNavigation() {
-
   let currentSection = "";
 
-  sections.forEach(section => {
+  navSections.forEach(section => {
 
-    const top = section.getBoundingClientRect().top;
-
-    if (top <= 160) {
+    if (section.getBoundingClientRect().top <= 170) {
 
       currentSection = section.id;
 
@@ -1085,66 +1740,114 @@ function updateActiveNavigation() {
     link.classList.toggle("active", active);
 
     if (active) {
+
       link.setAttribute("aria-current", "location");
+
     } else {
+
       link.removeAttribute("aria-current");
+
     }
 
   });
+
+  scrollScheduled = false;
+
+}
+
+function scheduleScrollUpdate() {
+
+  if (!scrollScheduled) {
+
+    scrollScheduled = true;
+
+    requestAnimationFrame(updateScroll);
+
+  }
 
 }
 
 window.addEventListener(
   "scroll",
-  updateActiveNavigation,
+  scheduleScrollUpdate,
   { passive: true }
 );
 
-updateActiveNavigation();
+window.addEventListener(
+  "resize",
+  scheduleScrollUpdate
+);
 
-/* =========================================
-   COPY EMAIL AND TOAST NOTIFICATIONS
-   ========================================= */
+backTop?.addEventListener("click", () => {
 
-const copyEmail = document.getElementById("copyEmail");
-const toast = document.getElementById("toast");
+  window.scrollTo({
 
-const email = "BrandoonTran6006@gmail.com";
+    top: 0,
 
-let toastTimer;
+    behavior: reducedMotion ? "instant" : "smooth"
 
-function showToast(message) {
+  });
 
-  if (!toast) {
-    return;
+});
+
+updateScroll();
+
+/* ==========================================
+   IMAGE ERROR HANDLING
+   ========================================== */
+
+$$("img").forEach(image => {
+
+  if (image.id === "largeImage") return;
+
+  function handleImageError() {
+
+    const parent = image.parentElement;
+
+    if (!parent) return;
+
+    image.hidden = true;
+
+    const placeholder = document.createElement("div");
+
+    placeholder.textContent = image.alt || "Image unavailable";
+
+    placeholder.style.cssText = `
+      display: grid;
+      place-items: center;
+      min-height: 200px;
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface-raised);
+      font-size: 13px;
+    `;
+
+    if (!parent.querySelector(".image-placeholder")) {
+
+      placeholder.className = "image-placeholder";
+
+      parent.appendChild(placeholder);
+
+    }
+
   }
 
-  clearTimeout(toastTimer);
+  image.addEventListener("error", handleImageError);
 
-  toast.textContent = message;
+  if (image.complete && image.naturalWidth === 0) {
 
-  toast.classList.add("show");
-
-  toastTimer = setTimeout(() => {
-
-    toast.classList.remove("show");
-
-  }, 2800);
-
-}
-
-copyEmail?.addEventListener("click", async () => {
-
-  try {
-
-    await navigator.clipboard.writeText(email);
-
-    showToast("✓ Email copied to clipboard");
-
-  } catch (error) {
-
-    showToast("Email: " + email);
+    handleImageError();
 
   }
 
 });
+
+/* ==========================================
+   APPLICATION READY
+   ========================================== */
+
+console.info(
+  "%c Brandon Tran — Professional Portfolio ",
+  "background:#111113;color:#6ee7b7;padding:8px 12px;border-radius:5px;font-weight:bold;"
+);
